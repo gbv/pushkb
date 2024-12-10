@@ -4,6 +4,7 @@ services:
   db:
     image: postgres:16.1
     restart: always
+    container_name: database
     environment:
       POSTGRES_USER: pushkb
       POSTGRES_PASSWORD: pushkb
@@ -36,6 +37,17 @@ services:
     restart: unless-stopped
     networks:
       - local-keycloak
+  myvault:
+    image: hashicorp/vault
+    container_name: myvault
+    ports:
+      - "127.0.0.1:8200:8200"
+    volumes:
+      - ./file:/vault/file:rw
+      - ./vaultconfig:/vault/config:rw
+    cap_add:
+      - IPC_LOCK
+    entrypoint: vault server -config=/vault/config/vault.json
 
 volumes:
   db:
@@ -43,4 +55,3 @@ volumes:
 
 networks:
   local-keycloak:
-
