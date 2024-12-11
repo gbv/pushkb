@@ -11,7 +11,7 @@ services:
       POSTGRES_DB: pushkb
     ports:
       - '6543:5432'
-    volumes: 
+    volumes:
       - db:/var/lib/postgresql/data
       - ./initdb:/docker-entrypoint-initdb.d
     networks:
@@ -41,10 +41,11 @@ services:
     image: hashicorp/vault
     container_name: myvault
     environment:
-      VAULT_ADDR: "http://localhost:8200"
-      VAULT_API_ADDR: "http://localhost:8200"
+      VAULT_ADDR: "http://0.0.0.0:8200"
+      VAULT_API_ADDR: "http://0.0.0.0:8200"
+      VAULT_DEV_LISTEN_ADDRESS: "http://0.0.0.0:8200"
     ports:
-      - "127.0.0.1:8200:8200"
+      - "8200:8200"
     volumes:
       - vault-volume:/vault/file:rw
       - vault-data:/var/lib/vault:rw
@@ -52,8 +53,8 @@ services:
       - ./vaultconfig:/vault/config:rw
     cap_add:
       - IPC_LOCK
+    entrypoint: vault server -dev -dev-listen-address="0.0.0.0:8200"
     #entrypoint: vault server -config=/vault/config/vault.json
-    entrypoint: vault server -dev
 
 volumes:
   db:
