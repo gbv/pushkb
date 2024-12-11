@@ -40,18 +40,26 @@ services:
   myvault:
     image: hashicorp/vault
     container_name: myvault
+    environment:
+      VAULT_ADDR: "http://localhost:8200"
+      VAULT_API_ADDR: "http://localhost:8200"
     ports:
       - "127.0.0.1:8200:8200"
     volumes:
-      - ./file:/vault/file:rw
+      - vault-volume:/vault/file:rw
+      - vault-data:/var/lib/vault:rw
+      #- ./file:/vault/file:rw
       - ./vaultconfig:/vault/config:rw
     cap_add:
       - IPC_LOCK
-    entrypoint: vault server -config=/vault/config/vault.json
+    #entrypoint: vault server -config=/vault/config/vault.json
+    entrypoint: vault server -dev
 
 volumes:
   db:
     driver: local
+  vault-volume:
+  vault-data:
 
 networks:
   local-keycloak:

@@ -65,6 +65,10 @@ Postgres should start on port `6543` to avoid clashes with any local postgres in
 
 Then use `./gradlew run` to start the module.
 
+### Vault
+The docker compose image includes a hashicorp vault. After a fresh docker compose up, the vault should be initialised running in developer mode (ie unsealed and ready-to-use).
+
+
 ## Migrations
 Migrations in PushKB are handled by Flyway.
 ### Naming
