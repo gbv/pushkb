@@ -186,7 +186,7 @@ tasks {
 	]
 
 	dockerfile {
-		baseImage 'eclipse-temurin:17-alpine'
+		baseImage 'eclipse-temurin:21-alpine'
 		label(labels)
 		environmentVariable 'TASKSCHEDULER_REACTIVE_CONCURRENCY', ''
 		environmentVariable 'TASKSCHEDULER_SYNCHRONOUS_CONCURRENCY', ''
