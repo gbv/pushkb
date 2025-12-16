@@ -1,7 +1,9 @@
 buildscript {
 	repositories {
+		//mavenLocal()
 		mavenCentral()
 		maven { url "https://maven.k-int.com/repository/private" }
+		maven { url "https://nexus.libsdev.k-int.com/repository/releases" }
 	}
 }
 
@@ -10,7 +12,10 @@ plugins {
 	id("com.github.johnrengelman.shadow") version "8.1.1"
 	// See https://plugins.gradle.org/plugin/io.micronaut.application
 	id("io.micronaut.application") version "$micronautGradleVersion"
-	id("io.micronaut.test-resources") version "$micronautGradleVersion"
+	id 'io.micronaut.test-resources' version '4.5.4'
+
+	// Turn off testresources starting every run
+	//id("io.micronaut.test-resources") version "$micronautGradleVersion"
 	id("io.micronaut.aot") version "$micronautGradleVersion"
 	id("jacoco")
 	id("com.k_int.pushKb.pushKb-bom")
@@ -23,9 +28,11 @@ plugins {
 group = "pushKb"
 
 repositories {
+	//mavenLocal()
 	mavenCentral()
 	maven { url "https://maven.indexdata.com" }
 	maven { url "https://maven.k-int.com/repository/private" }
+	maven { url "https://nexus.libsdev.k-int.com/repository/releases" }
 }
 
 dependencies {
@@ -48,7 +55,11 @@ dependencies {
 
 	// Implementation
 	implementation("io.micronaut.validation:micronaut-validation")
+
+	// Security
+	implementation("io.micronaut.security:micronaut-security-oauth2")
 	implementation("io.micronaut.security:micronaut-security-jwt")
+
 	implementation("io.micronaut:micronaut-http-client")
 	implementation("io.micronaut:micronaut-management")
 	implementation("io.micronaut.cache:micronaut-cache-caffeine")
@@ -96,15 +107,17 @@ dependencies {
 	// Wonder if this is because the bean that uses PG is a r2dbc service
 	runtimeOnly("org.postgresql:r2dbc-postgresql")
 
-
 	// testRuntimeOnly("io.micronaut.testresources:micronaut-test-resources-client")
 
 	// Uncommmenting this dependency results in
 	// testresources Micronaut Message: Could not resolve placeholder ${auto.test.resources.r2dbc.datasources.default.options.protocol}
 	//
-	runtimeOnly("io.r2dbc:r2dbc-pool")
+//	runtimeOnly("io.r2dbc:r2dbc-pool")
 
 	implementation("io.micronaut.flyway:micronaut-flyway")
+	// This is now necessary for flyway v10
+	runtimeOnly("org.flywaydb:flyway-database-postgresql")
+
 	implementation("com.k-int.proteus:proteus-core")
 
 	// Tests
@@ -113,18 +126,23 @@ dependencies {
 	testAnnotationProcessor("io.micronaut.data:micronaut-data-processor")
 
 	testImplementation("io.micronaut.test:micronaut-test-junit5")
-	testImplementation('org.mock-server:mockserver-junit-jupiter')
+//	testImplementation('org.mock-server:mockserver-junit-jupiter')
 	testImplementation('org.hamcrest:hamcrest')
 	testImplementation('org.awaitility:awaitility')
 	testImplementation("org.junit.jupiter:junit-jupiter-params")
 	testImplementation('io.projectreactor:reactor-test')
 	testRuntimeOnly("org.junit.jupiter:junit-jupiter-engine")
 
-	testImplementation("io.micronaut.testresources:micronaut-test-resources-extensions-core:2.0.0")
+	testImplementation("org.mockito:mockito-core")
+	testImplementation("org.testcontainers:postgresql")
+	testImplementation("org.testcontainers:testcontainers")
+
+//	testImplementation("io.micronaut.testresources:micronaut-test-resources-extensions-core:2.0.0")
 	testImplementation(platform("org.testcontainers:testcontainers-bom"))
 	// Don't need ES (yet?)
 	/* testImplementation("org.testcontainers:elasticsearch")
 	testImplementation("io.micronaut.testresources:micronaut-test-resources-elasticsearch") */
+	implementation 'com.k_int:taskscheduler-reactive:1.0.3'
 }
 
 //rewrite {
@@ -144,11 +162,11 @@ java {
 run {
 	systemProperties([
 		'micronaut.environments': 'development, local',
-	]);
+	])
 	jvmArgs(
     '-Xms512m',
     '-Xmx1g'
-	);
+	)
 }
 
 graalvmNative.toolchainDetection = false
@@ -170,12 +188,19 @@ tasks {
 	dockerfile {
 		baseImage 'eclipse-temurin:17-alpine'
 		label(labels)
+		environmentVariable 'TASKSCHEDULER_REACTIVE_CONCURRENCY', ''
+		environmentVariable 'TASKSCHEDULER_SYNCHRONOUS_CONCURRENCY', ''
+		environmentVariable 'TASKSCHEDULER_INTERVAL', ''
 		environmentVariable 'MICRONAUT_CONFIG_FILES', ''
 		environmentVariable 'DB_HOST', ''
 		environmentVariable 'DB_PORT', ''
 		environmentVariable 'DB_DATABASE', ''
 		environmentVariable 'DB_USERNAME', ''
 		environmentVariable 'DB_PASSWORD', ''
+		environmentVariable 'OAUTH_CLIENT_SECRET', ''
+		environmentVariable 'OUTH_CLIENT_ID', ''
+		environmentVariable 'OIDC_ISSUER_DOMAIN', ''
+		environmentVariable 'KEYCLOAK_REALM', ''
 		environmentVariable 'JAVA_OPTIONS','-XX:+UseContainerSupport -XX:MinRAMPercentage=50.0 -XX:MaxRAMPercentage=80.0 -XX:InitialRAMPercentage=50.0 -XX:+PrintFlagsFinal'
 		environmentVariable 'JAVA_TOOL_OPTIONS', '$JAVA_OPTIONS $JAVA_TOOL_OPTIONS'
 		entryPoint('java', '-server', '-jar', '/home/app/application.jar')
@@ -186,17 +211,34 @@ tasks {
 		graalArch.set("x64")
 	}
 
-	boolean isPre = project.hasProperty('versionPreRelease') &&
-		("${project.getProperty('versionPreRelease')}".trim() != "")
+	boolean isPre = project.hasProperty('versionPreRelease') && !project.property('versionPreRelease').equals('unspecified') &&
+		("${project.property('versionPreRelease')}".trim() != "")
 
-	// Build up a list of tags we should apply
+	// Always add the version including any specified prerelease
 	final Set<String> tags = [
-		'versionMajor',
-		'versionMajorMinor',
 		'version'
 	].findResults {
 		(project.hasProperty(it) && !project.property(it).equals('unspecified')) ? project.property(it).toString().trim() : null
 	}
+
+	// Build up a list of tags we should apply
+	tags.addAll( [
+		'versionMajor',
+		'versionMajorMinor'
+	].findResults {
+
+		final String tag = (project.hasProperty(it) && !project.property(it).equals('unspecified')) ? project.property(it).toString().trim() : null
+		if (tag == null) return null
+
+		// Append the next keyword if this is a tag.
+		if (isPre) {
+			// Trim the prerelease off and just add next for partial tags
+			final String toTrim = project.property('versionPreRelease')
+			return "${tag - toTrim}-next"
+		}
+
+		tag
+	})
 
 	// If this is a pre-release (including Snapshots) then add "next" tag. Otherwise, use latest
 	tags << (isPre ? 'next' : 'latest')

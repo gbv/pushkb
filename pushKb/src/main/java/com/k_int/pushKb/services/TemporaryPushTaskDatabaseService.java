@@ -20,25 +20,16 @@ import reactor.core.publisher.Mono;
 @Slf4j
 public class TemporaryPushTaskDatabaseService implements PushableDatabaseService<TemporaryPushTask> {
   private final TemporaryPushTaskRepository temporaryPushTaskRepository;
+  
 	public TemporaryPushTaskDatabaseService(
     TemporaryPushTaskRepository temporaryPushTaskRepository
   ) {
     this.temporaryPushTaskRepository = temporaryPushTaskRepository;
 	}
 
-  @NonNull
-  @SingleResult
-  @Transactional
-  public Publisher<TemporaryPushTask> findById( UUID id ) {
-    return Mono.from(temporaryPushTaskRepository.findById(id));
-  };
-
-  @NonNull
-  @SingleResult
-  @Transactional
-  public Publisher<Boolean> existsById( UUID id ) {
-    return Mono.from(temporaryPushTaskRepository.existsById(id));
-  };
+	public TemporaryPushTaskRepository getRepository() {
+		return temporaryPushTaskRepository;
+	}
 
   // Ensures that a temporary push task exists for the pushTask/filterContext combination
   @NonNull
@@ -51,12 +42,13 @@ public class TemporaryPushTaskDatabaseService implements PushableDatabaseService
 
     return Mono.from(temporaryPushTaskRepository.existsById(gen_id))
       .flatMap(doesItExist -> {
-        return Mono.from(doesItExist ?
-          temporaryPushTaskRepository.findById(gen_id) :
-          temporaryPushTaskRepository.save(tpt)
-        );
-    });
-  };
+        if (doesItExist) {
+          return Mono.from(temporaryPushTaskRepository.findById(gen_id));
+        }
+
+        return Mono.from(temporaryPushTaskRepository.save(tpt));
+      });
+  }
 
   @Transactional
   public Publisher<TemporaryPushTask> getFeed () {
@@ -64,11 +56,7 @@ public class TemporaryPushTaskDatabaseService implements PushableDatabaseService
     return temporaryPushTaskRepository.listOrderByPushTaskAndFilterContext();
   }
 
-  @Transactional
-  public Publisher<TemporaryPushTask> update (@Valid TemporaryPushTask tpt) {
-    return temporaryPushTaskRepository.update(tpt);
-  }
-
+  // DutyCycleTask is cleaned up by virtue of PushableScheduledTask.cleanupTask after completion anyway
   @Transactional
   public Publisher<Boolean> complete (@Valid TemporaryPushTask tpt) {
     log.info("{}({}) completed at {}", tpt.getClass(), tpt.getId(), Instant.now());

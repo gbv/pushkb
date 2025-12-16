@@ -5,8 +5,10 @@ import static com.k_int.pushKb.Constants.UUIDs.*;
 import java.time.Instant;
 import java.util.UUID;
 
+import com.k_int.pushKb.crud.HasId;
 import com.k_int.pushKb.model.Source;
 
+import io.micronaut.core.annotation.Introspected;
 import io.micronaut.core.annotation.NonNull;
 import io.micronaut.core.annotation.Nullable;
 import io.micronaut.data.annotation.Id;
@@ -15,6 +17,7 @@ import io.micronaut.data.annotation.Transient;
 import io.micronaut.data.annotation.TypeDef;
 import io.micronaut.data.model.DataType;
 import io.micronaut.serde.annotation.Serdeable;
+import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 import lombok.AllArgsConstructor;
@@ -28,7 +31,8 @@ import services.k_int.utils.UUIDUtils;
 @AllArgsConstructor
 @MappedEntity("gokb_source")
 @Builder(toBuilder = true)
-public class GokbSource implements Source {
+@Introspected // Do we actually want to be doing this to allow us to validate Gokbs as part of sources?
+public class GokbSource implements Source, HasId {
 	@Id
 	@TypeDef(type = DataType.UUID)
 	private UUID id;
@@ -39,6 +43,7 @@ public class GokbSource implements Source {
 
   @NotNull
   @NonNull
+  @Valid // Needs @Introspected
   Gokb gokb;
 
   @NotNull
@@ -77,4 +82,8 @@ public class GokbSource implements Source {
   public static UUID generateUUIDFromSource(GokbSource source) {
     return generateUUID(source.getGokb(), source.getGokbSourceType());
   }
+
+	public static GokbSource castFromSource(Source src) {
+		return (GokbSource) src;
+	}
 }

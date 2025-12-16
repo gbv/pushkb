@@ -1,4 +1,5 @@
 <configuration>
+  <timestamp key="bySecond" datePattern="yyyyMMdd'T'HHmmss"/>
 	<appender name="STDOUT" class="ch.qos.logback.core.ConsoleAppender">
 		<!-- encoders are assigned the type ch.qos.logback.classic.encoder.PatternLayoutEncoder by default -->
 		<encoder>
@@ -6,7 +7,19 @@
 		</encoder>
 	</appender>
 
+	<appender name="FILE" class="ch.qos.logback.core.FileAppender">
+    <file>./logs/pushkb-${bySecond}.log</file>
+
+    <encoder>
+			<pattern>%cyan(%d{HH:mm:ss.SSS}) %gray([%thread]) %highlight(%-5level) %magenta(%logger{36}) - %msg%n</pattern>
+    </encoder>
+  </appender>
+
 	<logger name="com.k_int.pushKb" level="DEBUG"/>
+
+	<!-- TODO These can be pretty noisy, we will eventually want to tone these down -->
+	<logger name="com.k_int.taskscheduler" level="DEBUG"/>
+	<!-- <logger name="com.k_int.taskscheduler" level="INFO"/> -->
 
 	<!-- SQL - uncomment for very verbose logs -->
 	<!--
@@ -20,5 +33,6 @@
 
 	<root level="info">
 		<appender-ref ref="STDOUT"/>
+		<appender-ref ref="FILE"/>
 	</root>
 </configuration>

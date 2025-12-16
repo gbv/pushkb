@@ -20,26 +20,16 @@ import reactor.core.publisher.Mono;
 @Slf4j
 public class PushTaskDatabaseService implements PushableDatabaseService<PushTask> {
   private final PushTaskRepository pushTaskRepository;
+
 	public PushTaskDatabaseService(
     PushTaskRepository pushTaskRepository
   ) {
     this.pushTaskRepository = pushTaskRepository;
 	}
 
-  @NonNull
-  @SingleResult
-  @Transactional
-  public Publisher<Boolean> existsById( UUID id ) {
-    return Mono.from(pushTaskRepository.existsById(id));
-  };
-
-  @NonNull
-  @SingleResult
-  @Transactional
-  public Publisher<PushTask> findById( UUID id ) {
-    return Mono.from(pushTaskRepository.findById(id));
-  };
-
+	public PushTaskRepository getRepository() {
+		return pushTaskRepository;
+	}
 
   @NonNull
   @SingleResult
@@ -55,24 +45,33 @@ public class PushTaskDatabaseService implements PushableDatabaseService<PushTask
 
     return Mono.from(pushTaskRepository.existsById(gen_id))
       .flatMap(doesItExist -> {
-        return Mono.from(doesItExist ?
-        pushTaskRepository.findById(gen_id) :
-        pushTaskRepository.save(pt)
-        );
-    });
-  };
+        if (doesItExist) {
+          return Mono.from(pushTaskRepository.findById(gen_id));
+        }
 
+				// Default the pointers to EPOCH if they are null
+				// TODO do we really want to allow the creation of PushTasks with pointers preset?
+				if (pt.getDestinationHeadPointer() == null) {
+					pt.setDestinationHeadPointer(Instant.EPOCH);
+				}
+
+				if (pt.getLastSentPointer() == null) {
+					pt.setLastSentPointer(Instant.EPOCH);
+				}
+
+				if (pt.getFootPointer() == null) {
+					pt.setFootPointer(Instant.EPOCH);
+				}
+
+        return Mono.from(pushTaskRepository.save(pt));
+      });
+  }
 
   // FIXME Not sure if raw feeds are the way to go here, but let's get it working first
   @Transactional
   public Publisher<PushTask> getFeed () {
     log.info("getPushTaskFeed");
     return pushTaskRepository.listOrderBySourceIdAndDestinationIdAndId();
-  }
-
-  @Transactional
-  public Publisher<PushTask> update (@Valid PushTask pt) {
-    return pushTaskRepository.update(pt);
   }
 
   @Transactional

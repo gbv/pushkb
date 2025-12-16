@@ -18,20 +18,6 @@ micronaut:
     #  options:
     #    -Xms512m
     #    -Xmx2g
-  security:
-    # FIXME Re-enable this later
-    enabled: false
-    authentication: idtoken
-    oauth2:
-      clients:
-        keycloak:
-          client-secret: '${OAUTH_CLIENT_SECRET:secret}'
-          client-id: '${OAUTH_CLIENT_ID:pushKB}'
-          openid:
-            issuer: '${OIDC_ISSUER_DOMAIN:`http://localhost:8060`}/realms/${KEYCLOAK_REALM:master}' 
-    endpoints:
-      logout:
-        get-allowed: true
   #router:
   #  static-resources:
   #    swagger:
@@ -45,21 +31,19 @@ micronaut:
   #    redoc:
   #      paths: classpath:META-INF/swagger/views/redoc
   #      mapping: /openapi/redoc/**
-  ## FIXME SHOULD FIGURE OUT SECURITY AT SOME PT
-  #security:
-  #  authentication: idtoken
-  #  token:
-  #    jwt:
-  #      enabled: true
-  #      signatures.jwks.keycloak:
-  #        url: ${KEYCLOAK_CERT_URL:""}
-  #  intercept-url-map:
-  #    - pattern: "/openapi/**"
-  #      access:
-  #        - isAnonymous()
   data:
     pageable:
       max-page-size: 1000
+  security:
+    enabled: true
+    oauth2:
+      enabled: true
+      clients:
+        keycloak:
+          client-id: '${OUTH_CLIENT_ID:pushKB}'
+          client-secret: '${OAUTH_CLIENT_SECRET:84WWKbVMpQzVHsYCmduDRDH3978nMOwb}' # This is the secret for the 'pushKB' client in the PushKB realm set up in "infrastructure"
+          openid:
+            issuer: '${OIDC_ISSUER_DOMAIN:`http://localhost:8088`}/realms/${KEYCLOAK_REALM:PushKB}'
 
 db:
   host: localhost

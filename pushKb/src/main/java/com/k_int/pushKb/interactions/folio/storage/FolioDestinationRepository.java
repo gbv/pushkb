@@ -12,6 +12,8 @@ import io.micronaut.core.annotation.NonNull;
 import io.micronaut.core.annotation.Nullable;
 import io.micronaut.core.async.annotation.SingleResult;
 import io.micronaut.data.annotation.Join;
+import io.micronaut.data.model.Page;
+import io.micronaut.data.model.Pageable;
 import io.micronaut.data.model.query.builder.sql.Dialect;
 import io.micronaut.data.r2dbc.annotation.R2dbcRepository;
 import io.micronaut.transaction.annotation.Transactional;
@@ -22,7 +24,6 @@ import reactor.core.publisher.Mono;
 
 // Place for any FolioDestination specific logic
 @Singleton
-@Transactional
 @R2dbcRepository(dialect = Dialect.POSTGRES)
 public interface FolioDestinationRepository extends DestinationRepository<FolioDestination> {
 
@@ -57,6 +58,7 @@ public interface FolioDestinationRepository extends DestinationRepository<FolioD
 
   @NonNull
   @SingleResult
+	@Transactional
 	@Join("folioTenant")
   Publisher<FolioDestination> save(@Valid @NotNull FolioDestination dest);
 
@@ -64,4 +66,19 @@ public interface FolioDestinationRepository extends DestinationRepository<FolioD
   @Transactional
   @Join("folioTenant")
   Publisher<FolioDestination> list();
+
+  @NonNull
+  @SingleResult
+	@Transactional
+	@Join("folioTenant")
+  Publisher<FolioDestination> update(@Valid @NotNull FolioDestination dest);
+
+  @NonNull
+  @Join("folioTenant")
+  Publisher<Page<FolioDestination>> findAll(Pageable pageable);
+
+  @Override // I don't love that this has to be overwritten in every repository.
+  default UUID generateUUIDFromObject(FolioDestination obj) {
+    return FolioDestination.generateUUIDFromDestination(obj);
+  }
 }

@@ -1,7 +1,5 @@
 package com.k_int.pushKb.interactions.folio.services;
 
-import java.util.UUID;
-
 import org.reactivestreams.Publisher;
 
 import com.k_int.pushKb.interactions.folio.storage.FolioDestinationRepository;
@@ -29,19 +27,9 @@ public class FolioDestinationDatabaseService implements DestinationDatabaseServi
     this.folioTenantDatabaseService = folioTenantDatabaseService;
 	}
 
-  @NonNull
-  @SingleResult
-  @Transactional
-  public Publisher<FolioDestination> findById(UUID id ) {
-    return folioDestinationRepository.findById(id);
-  }
-
-  @NonNull
-  @SingleResult
-  @Transactional
-  public Publisher<Boolean> existsById( UUID id ) {
-    return folioDestinationRepository.existsById(id);
-  }
+	public FolioDestinationRepository getRepository() {
+		return folioDestinationRepository;
+	}
 
   @NonNull
   @Transactional
@@ -59,5 +47,5 @@ public class FolioDestinationDatabaseService implements DestinationDatabaseServi
         destination.setFolioTenant(folioTenant);
         return Mono.from(folioDestinationRepository.ensureDestination(destination));
       });
-    };
+    }
 }

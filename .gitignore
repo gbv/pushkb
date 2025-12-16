@@ -17,8 +17,11 @@ data-store/
 *.sh
 
 /infrastructure/backups
+/infrastructure/file
 
 *.txt
 
-application-local.yml
+application-local*.yml
 local_docker.env
+
+*.log

@@ -25,29 +25,41 @@ micronaut:
   #    redoc:
   #      paths: classpath:META-INF/swagger/views/redoc
   #      mapping: /openapi/redoc/**
-  ## FIXME SHOULD FIGURE OUT SECURITY AT SOME PT
-  #security:
-  #  authentication: idtoken
-  #  token:
-  #    jwt:
-  #      enabled: true
-  #      signatures.jwks.keycloak:
-  #        url: ${KEYCLOAK_CERT_URL:""}
-  #  intercept-url-map:
-  #    - pattern: "/openapi/**"
-  #      access:
-  #        - isAnonymous()
+  security:
+    enabled: true
+    oauth2:
+      enabled: true
+      clients:
+        keycloak:
+          client-secret: '${OAUTH_CLIENT_SECRET:secret}'
+          client-id: '${OUTH_CLIENT_ID:pushKB}'
+          openid:
+            issuer: '${OIDC_ISSUER_DOMAIN:`http://localhost:8088`}/realms/${KEYCLOAK_REALM:PushKB}'
+    token:
+      jwt:
+        enabled: true
+        signatures:
+          # Let Micronaut Security use the OIDC discovery mechanism.
+          # By defining the issuer under oauth2.clients.keycloak.openid.issuer,
+          # Micronaut security should automatically configure JWT signature validation
+          # using the JWKS endpoint discovered from that issuer.
+          # We remove the explicit 'jwks.keycloak' block to avoid a duplication conflict.
+          enabled: true
   data:
     pageable:
       max-page-size: 1000
+  endpoints:
+    logouts:
+      get-allowed: true
 flyway:
   enabled: true
   datasources:
     default:
       enabled: true
       out-of-order: true
-      # locations:
-      #   - classpath:db/migrations
+      locations:
+        - classpath:db/migration
+        - classpath:db/taskscheduler-core
       # default-schema: r2dbc-poc
       # url: ${DB_URL:`r2dbc:postgresql://localhost:5432/postgres`}
       # username: ${DB_USER:`postgres`}
@@ -98,7 +110,7 @@ r2dbc:
         # maxAcquireTime: PT20S
         validationQuery: "SELECT 1"
         validationDepth: REMOTE
-      
+
       # driver: postgresql
       #url: "r2dbc:postgresql://${db.host}:${db.port}/${db.database:}"
       #host: "${db.host:localhost}"
@@ -118,3 +130,14 @@ endpoints:
   info:
     enabled: true
     sensitive: false
+
+applicationdetails:
+  accessibleurl: ${ACCESSIBLE_URL}
+
+taskscheduler:
+  reactive:
+    concurrency: ${TASKSCHEDULER_REACTIVE_CONCURRENCY:`1`}
+  synchronous:
+    concurrency: ${TASKSCHEDULER_SYNCHRONOUS_CONCURRENCY:`1`}
+  interval: ${TASKSCHEDULER_INTERVAL:`PT10S`}
+

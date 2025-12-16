@@ -1,6 +1,124 @@
 # Changelog
 
+## Version 1.0.0-alpha.9
+
+### Additions
+* [General]
+	* clearRecords endpoint, automatically deregister DutyCycleTasks
+	* DutyCycleTask endpoint
+	* Ensure DutyCycleTaask from PushTask POST, and include resetPointers endpoint
+	* Ensure DutyCycleTaask from Source POST as well as ensuring FolioTenant from FolioDestination POST
+	* Add test1-local script
+
+### Changes
+* [Chore]
+	* Changelog - Generate the changelog
+	* Add scripts
+	* Added infrastructure/file to gitignore
+	* Add docker tls var to build
+	* add dind service
+
+### Fixes
+* [General]
+	* PushTask resetCursor is update not save
+	* Keycloak authentication BS
+	* Protect against null boostrap file
+	* PushService catch-up sometimes causes an additional push -- ERM-3788
+
+## Version 1.0.0-alpha.8
+
+### Additions
+* [General]
+	* Added configuration requiring authentication via Keycloak
+	* Cleanup PushableScheduledTask
+	* Added error handling explanations to temporaryPushTask controller
+
+### Changes
+* [Chore]
+	* Changelog - Generate the changelog
+	* Small code cleanups/tweaks
+* [Docs]
+	* Added to README with information from GBV workshop
+	* Env var table set up
+* [Refactor]
+	* Refactored pushService away from directly calling proteus. That is now one potential way to transform records.
+	* PushKB now transforms whole chunk, not just record by record
+	* Moved TemporaryPushTask stuff out to a new Public Controller
+
+### Fixes
+* [General]
+	* Fix issues with bootstrapping and using transforms
+	* Getting the transform model up and running
+	* PushableId in Push return is now ALWAYS the underlying PushTask Id, even on temporary push tasks
+	* More empty string protection
+	* PackageDescriptionUrls should not be null when empty string is present in Gokb data
+	* Removed wrong packageDescriptionURL transform
+	* ACCESSIBLE_URL is no longer mandatory, it defaults to output of EmbeddedServer
+	* TemporaryPushTask controller return
+
+## Version 1.0.0-alpha.7
+
+### Changes
+* [Chore]
+	* Changelog - Generate the changelog
+
+### Fixes
+* [General]
+	* Documentation in README (Not quite in line with docs on GBV wiki)
+
+## Version 1.0.0-alpha.6
+
+### Changes
+* [Chore]
+	* Changelog - Generate the changelog
+	* flushing tags after build failures, attempting rebuild
+
+## Version 1.0.0-alpha.5
+
+### Additions
+* [General]
+	* Added metadata to pushes, namely pushableId and pushKbUrl, the latter of which comes from an environment variable ACCESSIBLE_URL
+
+### Changes
+* [Chore]
+	* Changelog - Generate the changelog
+
+### Fixes
+* [General]
+	* Fixed wrong env var in application.yml
+
+## Version 1.0.0-alpha.4
+
+### Additions
+* [General]
+	* API (WIP)
+	* scaling
+
+### Changes
+* [Build]
+	* Bump proteus version to 3.0.0 (Seems to be working right now)
+	* Small tweak to defaults on taskscheduler stuff
+	* Accidental addition of quote marks into config variables where they don't belong
+	* Include taskscheduler environment variable passthroughs in application.yml
+* [Chore]
+	* Changelog - Generate the changelog
+	* Tweaks to spec (using new proteus features) and comment tweaks
+	* Taskscheduler minor  commit bump
+	* Taskscheduler logging
+	* Update .gitlab-ci.yml file to force submodules to HTTPS
+* [Docs]
+	* env var README update
+	* README section for implementor information
+
+### Fixes
+* [General]
+	* FolioDestination Transactions
+
 ## Version 1.0.0-alpha.3
+
+### Changes
+* [Chore]
+	* Changelog - Generate the changelog
 
 ### Fixes
 * [General]

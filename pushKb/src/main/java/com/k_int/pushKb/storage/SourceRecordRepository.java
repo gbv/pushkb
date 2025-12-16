@@ -1,10 +1,12 @@
 package com.k_int.pushKb.storage;
 
+import com.k_int.pushKb.crud.ReactiveStreamsPageableRepositoryUUID5;
 import com.k_int.pushKb.model.SourceRecord;
 
 import java.time.Instant;
 import java.util.UUID;
 
+import io.micronaut.data.annotation.Query;
 import org.reactivestreams.Publisher;
 import org.slf4j.Logger;
 
@@ -13,19 +15,16 @@ import io.micronaut.core.annotation.Nullable;
 import io.micronaut.core.async.annotation.SingleResult;
 import io.micronaut.data.model.query.builder.sql.Dialect;
 import io.micronaut.data.r2dbc.annotation.R2dbcRepository;
-import io.micronaut.data.repository.reactive.ReactiveStreamsPageableRepository;
 import io.micronaut.transaction.annotation.Transactional;
 
 import jakarta.inject.Singleton;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotNull;
-
 import reactor.core.publisher.Mono;
 
 @Singleton
-@Transactional
 @R2dbcRepository(dialect = Dialect.POSTGRES)
-public interface SourceRecordRepository extends ReactiveStreamsPageableRepository<SourceRecord, UUID> {
+public interface SourceRecordRepository extends ReactiveStreamsPageableRepositoryUUID5<SourceRecord> {
   Logger log = org.slf4j.LoggerFactory.getLogger(SourceRecordRepository.class);
 
   @Nullable
@@ -36,6 +35,7 @@ public interface SourceRecordRepository extends ReactiveStreamsPageableRepositor
   @SingleResult
   Publisher<Instant> findMaxUpdatedBySourceIdAndFilterContext(UUID sourceId, String context);
 
+  @Transactional
   @SingleResult
 	Publisher<Void> delete(UUID id);
 
@@ -50,6 +50,20 @@ public interface SourceRecordRepository extends ReactiveStreamsPageableRepositor
  */
 
   @NonNull
+  @SingleResult
+  Publisher<Long> countBySourceIdAndFilterContext(
+    UUID sourceId,
+    String context
+  );
+
+  @NonNull
+  @SingleResult
+  Publisher<Long> countBySourceId(
+    UUID sourceId
+  );
+
+  @NonNull
+  @SingleResult
   Publisher<Long> countBySourceIdAndUpdatedGreaterThanAndUpdatedLessThan(
     UUID sourceId,
     Instant footTimestamp,
@@ -57,6 +71,7 @@ public interface SourceRecordRepository extends ReactiveStreamsPageableRepositor
   );
 
   @NonNull
+  @SingleResult
   Publisher<Long> countBySourceIdAndFilterContextAndUpdatedGreaterThanAndUpdatedLessThan(
     UUID sourceId,
     String context,
@@ -64,21 +79,33 @@ public interface SourceRecordRepository extends ReactiveStreamsPageableRepositor
     Instant headTimestamp
   );
 
-
   @NonNull
-  Publisher<SourceRecord> findAllBySourceIdAndUpdatedGreaterThanAndUpdatedLessThanOrderByUpdatedDescAndIdAsc(
+  Publisher<SourceRecord> findTop1000BySourceIdAndUpdatedGreaterThanAndUpdatedLessThanOrderByUpdatedDescAndIdAsc(
     UUID sourceId,
     Instant footTimestamp,
     Instant headTimestamp
   );
 
-  
   @NonNull
-  Publisher<SourceRecord> findAllBySourceIdAndFilterContextAndUpdatedGreaterThanAndUpdatedLessThanOrderByUpdatedDescAndIdAsc(
+  Publisher<SourceRecord> findTop1000BySourceIdAndFilterContextAndUpdatedGreaterThanAndUpdatedLessThanOrderByUpdatedDescAndIdAsc(
     UUID sourceId,
     String context,
     Instant footTimestamp,
     Instant headTimestamp
+  );
+
+  @NonNull
+  Publisher<SourceRecord> findBySourceIdAndUpdatedOrderByUpdatedDescAndIdAsc(
+    UUID sourceId,
+    Instant updated
+  );
+
+
+  @NonNull
+  Publisher<SourceRecord> findBySourceIdAndFilterContextAndUpdatedOrderByUpdatedDescAndIdAsc(
+    UUID sourceId,
+    String context,
+    Instant updated
   );
 
   // Finds values STRICTLY between foot and head timestamps
@@ -101,7 +128,7 @@ public interface SourceRecordRepository extends ReactiveStreamsPageableRepositor
     """, nativeQuery = true)
 	Publisher<SourceRecord> getSourceRecordFeedBySource(Source source, Instant footTimestamp, Instant headTimestamp); */
 
-
+  @Transactional
   @NonNull
   @SingleResult
 	default Publisher<SourceRecord> saveOrUpdate(@Valid @NotNull SourceRecord sr) {
@@ -115,4 +142,13 @@ public interface SourceRecordRepository extends ReactiveStreamsPageableRepositor
         return Mono.from(this.save(sr));
       });
 	}
+
+  @Override
+  default UUID generateUUIDFromObject(SourceRecord obj) {
+    return SourceRecord.generateUUIDFromSourceRecord(obj);
+  }
+
+	// TODO Are we sure this is the sort of thing that should exist on the Repository?
+	@Query(value = "DELETE FROM source_record", nativeQuery = true)
+	Publisher<Long> deleteAll();
 }

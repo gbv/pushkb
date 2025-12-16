@@ -5,11 +5,13 @@ import java.util.UUID;
 import org.reactivestreams.Publisher;
 
 import com.k_int.pushKb.interactions.gokb.model.GokbSource;
+import com.k_int.pushKb.interactions.gokb.model.GokbSourceType;
 import com.k_int.pushKb.interactions.gokb.storage.GokbSourceRepository;
 import com.k_int.pushKb.services.SourceDatabaseService;
 
 import io.micronaut.core.annotation.NonNull;
 import io.micronaut.core.async.annotation.SingleResult;
+import io.micronaut.json.tree.JsonNode;
 import io.micronaut.transaction.annotation.Transactional;
 import jakarta.inject.Singleton;
 import jakarta.validation.Valid;
@@ -30,30 +32,35 @@ public class GokbSourceDatabaseService implements SourceDatabaseService<GokbSour
     this.gokbDatabaseService = gokbDatabaseService;
 	}
 
+	public GokbSourceRepository getRepository() {
+		return gokbSourceRepository;
+	}
+
+	@NonNull
+	@Transactional
+	public Publisher<GokbSource> list() {
+		return gokbSourceRepository.list();
+	}
+
+  // FIXME is this actually used??
   @NonNull
   @SingleResult
   @Transactional
-  public Publisher<GokbSource> findById(UUID id ) {
-    return gokbSourceRepository.findById(id);
+  public Publisher<GokbSource> castToSource(JsonNode sourceObj) {
+    // FIXME Only allow casting for GOKBs already created?
+    return Mono.from(gokbDatabaseService.findById(UUID.fromString(sourceObj.get("gokbId").getStringValue())))
+      .map(gokb -> GokbSource.builder()
+				.gokbSourceType(GokbSourceType.valueOf(sourceObj.get("gokbSourceType").getStringValue()))
+				.gokb(gokb)
+				.name(sourceObj.get("name").getStringValue())
+				.build()
+			);
   }
 
   @NonNull
   @SingleResult
   @Transactional
-  public Publisher<Boolean> existsById( UUID id ) {
-    return gokbSourceRepository.existsById(id);
-  }
-
-  @NonNull
-  @Transactional
-  public Publisher<GokbSource> list() {
-    return gokbSourceRepository.list();
-  }
-
-  @NonNull
-  @SingleResult
-  @Transactional
-  public Publisher<GokbSource> ensureSource( GokbSource src ) {
+  public Publisher<GokbSource> ensureSource( @Valid GokbSource src ) {
     return Mono.from(gokbDatabaseService.ensureGokb(src.getGokb())) // Ensure the gokb first, then the source as a whole
       .flatMap(gokb -> {
 
