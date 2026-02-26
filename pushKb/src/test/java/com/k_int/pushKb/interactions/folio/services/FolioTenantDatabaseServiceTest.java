@@ -3,6 +3,7 @@ package com.k_int.pushKb.interactions.folio.services;
 import com.k_int.pushKb.interactions.folio.model.FolioAuthType;
 import com.k_int.pushKb.interactions.folio.model.FolioTenant;
 
+import com.k_int.pushKb.interactions.folio.model.FolioTenantBuilder;
 import com.k_int.pushKb.test.ServiceIntegrationTest;
 import com.k_int.pushKb.vault.VaultSecret;
 import jakarta.inject.Inject;
@@ -26,7 +27,7 @@ public class FolioTenantDatabaseServiceTest extends ServiceIntegrationTest {
 
 	final String password = "TEST_PASSWORD";
 
-	FolioTenant tenant = FolioTenant.builder()
+	FolioTenant tenant = FolioTenantBuilder.builder()
 		.id(tenantId)
 		.authType(FolioAuthType.NONE)
 		.baseUrl("")

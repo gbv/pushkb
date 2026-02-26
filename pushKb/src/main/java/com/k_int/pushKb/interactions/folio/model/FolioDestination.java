@@ -58,7 +58,7 @@ public class FolioDestination implements Destination, HasId {
      * To mirror gokbSource pattern we won't append (say) /erm/pushKB/pushPCI here,
      * instead keeping that in the client. I'm not 100% certain on this pattern atm
      */
-    return folioTenant.getBaseUrl() ;
+    return folioTenant.baseUrl() ;
   }
 
   private static final String UUID5_PREFIX = "folio_destination";

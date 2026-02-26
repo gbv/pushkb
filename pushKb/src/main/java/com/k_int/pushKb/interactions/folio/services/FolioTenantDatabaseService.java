@@ -48,12 +48,12 @@ public class FolioTenantDatabaseService implements CrudDatabaseService<FolioTena
 	@Transactional
 	public Publisher<FolioTenant> ensureFolioTenant(FolioTenant folioTenant) {
 		UUID gen_id = FolioTenant.generateUUIDFromFolioTenant(folioTenant);
-		folioTenant.setId(gen_id);
+		final FolioTenant persistedFolioTenant = folioTenant.withId(gen_id);
 
 		return Mono.from(folioTenantRepository.existsById(gen_id))
 			.flatMap(doesItExist -> Mono.from(doesItExist ?
 				folioTenantRepository.findById(gen_id) :
-				save(folioTenant)
+				save(persistedFolioTenant)
 			));
 	}
 
@@ -93,17 +93,17 @@ public class FolioTenantDatabaseService implements CrudDatabaseService<FolioTena
 			// If Vault is active, handle the secret first, so we can quit out if it fails
 			if (vaultProvider.getVaultHealth()) {
 				try {
-					if (folioTenant.getLoginPassword() != null) {
+					if (folioTenant.loginPassword() != null) {
 						handleLoginPasswordVaultSecret(
 							folioTenant.getKey(),
-							Map.of("password", folioTenant.getLoginPassword())
+							Map.of("password", folioTenant.loginPassword())
 						);
 					}
 					// If the code reaches here, Vault succeeded.
 					// Return the sanitized version for DB storage.
 					return Mono.from(folioTenantRepository.update(FolioTenant.sanitiseFolioTenant(folioTenant)));
 				} catch (Exception e) {
-					log.error("Vault operation failed; aborting save for {}", folioTenant.getTenant(), e);
+					log.error("Vault operation failed; aborting save for {}", folioTenant.tenant(), e);
 					return Mono.error(e);
 				}
 			}
@@ -122,17 +122,17 @@ public class FolioTenantDatabaseService implements CrudDatabaseService<FolioTena
 			// If Vault is active, handle the secret first, so we can quit out if it fails
 			if (vaultProvider.getVaultHealth()) {
 				try {
-					if (folioTenant.getLoginPassword() != null) {
+					if (folioTenant.loginPassword() != null) {
 						handleLoginPasswordVaultSecret(
 							folioTenant.getKey(),
-							Map.of("password", folioTenant.getLoginPassword())
+							Map.of("password", folioTenant.loginPassword())
 						);
 					}
 					// If the code reaches here, Vault succeeded.
 					// Return the sanitized version for DB storage.
 					return Mono.from(folioTenantRepository.save(FolioTenant.sanitiseFolioTenant(folioTenant)));
 				} catch (Exception e) {
-					log.error("Vault operation failed; aborting save for {}", folioTenant.getTenant(), e);
+					log.error("Vault operation failed; aborting save for {}", folioTenant.tenant(), e);
 					return Mono.error(e);
 				}
 			}

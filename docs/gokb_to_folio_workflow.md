@@ -98,3 +98,8 @@ PushKB will show logs that look something like:
 17:29:01.407 [reactor-tcp-epoll-4] INFO  c.k.p.storage.SourceRecordRepository - Record with id(4dc8b495-4574-56f6-af8b-1edaa33e5cdd) already exists, updating
 
 ```
+
+These logs are subject to change, and should not be used for automations, but can give an indication that an ingest is
+in progress.
+
+Another indication that an ingest has occurred is to make use of the ``

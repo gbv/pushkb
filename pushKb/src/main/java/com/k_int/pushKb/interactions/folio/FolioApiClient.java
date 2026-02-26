@@ -77,7 +77,7 @@ public class FolioApiClient extends BaseApiClient implements DestinationClient<F
 	private <T> Mono<MutableHttpRequest<T>> ensureToken(MutableHttpRequest<T> request) {
 
 		// Do different work depending on authType
-		switch (folioTenant.getAuthType()) {
+		switch (folioTenant.authType()) {
 			case OKAPI:
 				return Mono.justOrEmpty(currentToken).filter(token -> !token.isExpired()).switchIfEmpty(acquireAccessToken())
 				// Uncomment to get token information in log
@@ -100,7 +100,7 @@ public class FolioApiClient extends BaseApiClient implements DestinationClient<F
 
 	private Optional<Consumer<MutableHttpHeaders>> setFolioHeaders(Optional<Consumer<MutableHttpHeaders>> httpHeaderConsumer) {
 		return Optional.of(headers -> {
-			headers.set(FolioApiClient.X_OKAPI_TENANT, folioTenant.getTenant());
+			headers.set(FolioApiClient.X_OKAPI_TENANT, folioTenant.tenant());
 			if (httpHeaderConsumer.isPresent()) {
 				httpHeaderConsumer.get().accept(headers);
 			}
@@ -128,8 +128,8 @@ public class FolioApiClient extends BaseApiClient implements DestinationClient<F
 	@SingleResult
 	public Mono<CookieToken> login() {
 		FolioLoginBody loginBody = FolioLoginBody.builder()
-																						 .username(folioTenant.getLoginUser())
-																						 .password(folioTenant.getLoginPassword())
+																						 .username(folioTenant.loginUser())
+																						 .password(folioTenant.loginPassword())
 																						 .build();
 		return post( // Don't use our internal createRequest because that requires token, which this is trying to set.
 			super.createRequest(POST, LOGIN_URI, Optional.empty(), setFolioHeaders(Optional.empty())),

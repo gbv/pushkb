@@ -3,6 +3,7 @@ package com.k_int.pushKb;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.k_int.pushKb.interactions.folio.model.*;
 import com.k_int.pushKb.services.FileLoaderService;
 import com.k_int.pushKb.transform.model.ProteusSpecSource;
 import com.k_int.pushKb.transform.model.ProteusTransform;
@@ -15,11 +16,6 @@ import org.reactivestreams.Publisher;
 
 import com.k_int.pushKb.model.Destination;
 import com.k_int.pushKb.services.DestinationService;
-
-import com.k_int.pushKb.interactions.folio.model.FolioAuthType;
-import com.k_int.pushKb.interactions.folio.model.FolioDestination;
-import com.k_int.pushKb.interactions.folio.model.FolioDestinationType;
-import com.k_int.pushKb.interactions.folio.model.FolioTenant;
 
 import com.k_int.pushKb.bootstrap.ConfigBootstrapDestinations;
 import com.k_int.pushKb.bootstrap.ConfigBootstrapDestinations.ConfigBootstrapFolioDestination;
@@ -184,7 +180,7 @@ public class ApplicationStartupListener implements ApplicationEventListener<Star
 
 		return FolioDestination.builder()
 			.folioTenant(
-				FolioTenant.builder()
+				FolioTenantBuilder.builder()
 					// There may be more auth types later
 					.authType(ten.getAuthtype().equals("OKAPI") ? FolioAuthType.OKAPI : FolioAuthType.NONE)
 					.baseUrl(ten.getBaseurl())

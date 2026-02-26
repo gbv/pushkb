@@ -1,9 +1,6 @@
 package com.k_int.pushKb.interactions.folio.api;
 
-import com.k_int.pushKb.interactions.folio.model.FolioAuthType;
-import com.k_int.pushKb.interactions.folio.model.FolioDestination;
-import com.k_int.pushKb.interactions.folio.model.FolioDestinationType;
-import com.k_int.pushKb.interactions.folio.model.FolioTenant;
+import com.k_int.pushKb.interactions.folio.model.*;
 import com.k_int.pushKb.test.ServiceIntegrationTest;
 import com.k_int.pushKb.vault.VaultSecret;
 import io.micronaut.http.HttpRequest;
@@ -20,7 +17,7 @@ import static org.junit.jupiter.api.Assertions.*;
 class FolioDestinationApiTest extends ServiceIntegrationTest {
 
 	private FolioDestination setupTestDestination(String name) {
-		FolioTenant tenant = FolioTenant.builder()
+		FolioTenant tenant = FolioTenantBuilder.builder()
 			.tenant(name + "_tenant")
 			.baseUrl("http://" + name + ".folio.org")
 			.name(name + " Tenant")
@@ -51,7 +48,7 @@ class FolioDestinationApiTest extends ServiceIntegrationTest {
 		FolioDestination saved = postResponse.body();
 		assertNotNull(saved);
 		assertNotNull(saved.getId(), "Destination ID should be generated");
-		assertNotNull(saved.getFolioTenant().getId(), "Nested Tenant ID should have been generated and saved");
+		assertNotNull(saved.getFolioTenant().id(), "Nested Tenant ID should have been generated and saved");
 
 		// 2. GET - Verify Persistence
 		FolioDestination fetched = httpClient.toBlocking().retrieve(
@@ -59,7 +56,7 @@ class FolioDestinationApiTest extends ServiceIntegrationTest {
 			FolioDestination.class
 		);
 		assertEquals(saved.getName(), fetched.getName());
-		assertEquals(saved.getFolioTenant().getTenant(), fetched.getFolioTenant().getTenant());
+		assertEquals(saved.getFolioTenant().tenant(), fetched.getFolioTenant().tenant());
 
 		// 3. DELETE - Cleanup
 		log.info("Testing DELETE /destinations/foliodestination/{}", saved.getId());
@@ -80,7 +77,7 @@ class FolioDestinationApiTest extends ServiceIntegrationTest {
 			HttpRequest.POST("/destinations/foliodestination", initial),
 			FolioDestination.class
 		);
-		UUID originalTenantId = saved.getFolioTenant().getId();
+		UUID originalTenantId = saved.getFolioTenant().id();
 
 		// 2. Perform a PUT update on the Destination
 		FolioDestination updateRequest = saved.toBuilder()
@@ -95,7 +92,7 @@ class FolioDestinationApiTest extends ServiceIntegrationTest {
 		assertEquals(HttpStatus.OK, putResponse.getStatus());
 
 		// 3. Verify the Tenant ID remained the same (didn't recreate or mismatch)
-		assertEquals(originalTenantId, putResponse.body().getFolioTenant().getId(),
+		assertEquals(originalTenantId, putResponse.body().getFolioTenant().id(),
 			"The underlying Tenant should remain the same during a Destination update");
 	}
 
@@ -129,7 +126,7 @@ class FolioDestinationApiTest extends ServiceIntegrationTest {
 	@Test
 	void testTenantCreationWithNoAuth() {
 		String name = "no-auth-test";
-		FolioTenant noAuthTenant = FolioTenant.builder()
+		FolioTenant noAuthTenant = FolioTenantBuilder.builder()
 			.tenant(name + "Tenant")
 			.baseUrl("http://" + name + ".org")
 			.name(name)
@@ -148,8 +145,8 @@ class FolioDestinationApiTest extends ServiceIntegrationTest {
 		assertEquals(HttpStatus.CREATED, response.getStatus());
 		FolioTenant saved = response.body();
 		assertNotNull(saved);
-		assertNotNull(saved.getId());
-		assertEquals(FolioAuthType.NONE, saved.getAuthType());
+		assertNotNull(saved.id());
+		assertEquals(FolioAuthType.NONE, saved.authType());
 
 		// Depending on your VaultProvider implementation, it might create an empty secret or nothing at all
 		VaultSecret secret = vaultProvider.readSecret(saved.getKey());

@@ -39,6 +39,12 @@ dependencies {
 	annotationProcessor 'org.projectlombok:lombok'
 	compileOnly 'org.projectlombok:lombok'
 
+	annotationProcessor("io.micronaut.sourcegen:micronaut-sourcegen-generator-java")
+	annotationProcessor("io.micronaut.sourcegen:micronaut-sourcegen-annotations") // Looking to see how hard it is to replace Lombok here
+	testAnnotationProcessor("io.micronaut.sourcegen:micronaut-sourcegen-generator-java")
+	testAnnotationProcessor("io.micronaut.sourcegen:micronaut-sourcegen-annotations")
+	implementation("io.micronaut.sourcegen:micronaut-sourcegen-annotations")
+
 
 	annotationProcessor('io.micronaut:micronaut-graal')
 	annotationProcessor("io.micronaut.serde:micronaut-serde-processor")
@@ -50,7 +56,7 @@ dependencies {
 	annotationProcessor("io.micronaut.data:micronaut-data-processor")
 	annotationProcessor("io.micronaut.validation:micronaut-validation-processor")
 	compileOnly('io.micronaut:micronaut-core-processor')
-	
+
 	compileOnly("org.graalvm.nativeimage:svm")
 //	rewrite("org.openrewrite.recipe:rewrite-micronaut:2.1.1")
 

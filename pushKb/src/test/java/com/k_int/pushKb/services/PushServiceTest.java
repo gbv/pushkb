@@ -2,10 +2,7 @@ package com.k_int.pushKb.services;
 
 import com.k_int.pushKb.Application;
 import com.k_int.pushKb.interactions.DestinationClient;
-import com.k_int.pushKb.interactions.folio.model.FolioAuthType;
-import com.k_int.pushKb.interactions.folio.model.FolioDestination;
-import com.k_int.pushKb.interactions.folio.model.FolioDestinationType;
-import com.k_int.pushKb.interactions.folio.model.FolioTenant;
+import com.k_int.pushKb.interactions.folio.model.*;
 import com.k_int.pushKb.interactions.folio.services.FolioDestinationDatabaseService;
 import com.k_int.pushKb.interactions.folio.services.FolioTenantDatabaseService;
 import com.k_int.pushKb.interactions.gokb.model.Gokb;
@@ -119,7 +116,7 @@ public class PushServiceTest {
 		.gokbSourceType(GokbSourceType.PACKAGE)
 		.build();
 
-	FolioTenant tenant = FolioTenant.builder()
+	FolioTenant tenant = FolioTenantBuilder.builder()
 		.id(tenantId)
 		.authType(FolioAuthType.NONE)
 		.baseUrl("")

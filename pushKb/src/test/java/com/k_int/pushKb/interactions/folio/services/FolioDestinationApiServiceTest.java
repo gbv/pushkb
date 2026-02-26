@@ -4,6 +4,7 @@ import com.k_int.pushKb.interactions.folio.FolioApiClient;
 import com.k_int.pushKb.interactions.folio.model.FolioAuthType;
 import com.k_int.pushKb.interactions.folio.model.FolioDestination;
 import com.k_int.pushKb.interactions.folio.model.FolioTenant;
+import com.k_int.pushKb.interactions.folio.model.FolioTenantBuilder;
 import com.k_int.pushKb.services.HttpClientService;
 import com.k_int.pushKb.vault.VaultProvider;
 import com.k_int.pushKb.vault.VaultSecret;
@@ -97,7 +98,7 @@ class FolioDestinationApiServiceTest {
 		// ARRANGE
 		FolioDestinationApiService service = new FolioDestinationApiService(httpClientService, vaultProvider, insecureMode);
 
-		FolioTenant tenant = FolioTenant.builder()
+		FolioTenant tenant = FolioTenantBuilder.builder()
 			.id(UUID.randomUUID())
 			.tenant("test_tenant")
 			.baseUrl("http://folio.example.com")
@@ -130,9 +131,9 @@ class FolioDestinationApiServiceTest {
 					// Use reflection in test to access internal private field -- we don't want the whole world
 					// seeing the folioTenant inside of the client as it has unsanitised password credentials
 					FolioTenant internalTenant = (FolioTenant) ReflectionUtils.getField(FolioApiClient.class, "folioTenant", apiClient);
-					assertEquals(expectedPassword, internalTenant.getLoginPassword());
+					assertEquals(expectedPassword, internalTenant.loginPassword());
 
-					assertEquals(expectedPassword, internalTenant.getLoginPassword(),
+					assertEquals(expectedPassword, internalTenant.loginPassword(),
 						"The tenant inside the ApiClient should have the correct password state");
 				})
 				.verifyComplete();
