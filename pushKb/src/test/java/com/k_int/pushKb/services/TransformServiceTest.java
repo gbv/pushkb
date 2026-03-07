@@ -66,6 +66,7 @@ public class TransformServiceTest {
 	TestEmbeddedServer embeddedServer;
 	String accessibleUrl;
 	private final static String PKG_TRANSFORM_FILE = "GOKBScroll_PKG_ERM_transformV1.json";
+	private final static String TIPP_TRANSFORM_FILE =  "GOKBScroll_TIPP_ERM_transformV1.json";
 
 	@Inject
 	FileLoaderService fileLoaderService;
@@ -248,8 +249,21 @@ public class TransformServiceTest {
 			throw new RuntimeException("Failed to load or parse JSON", e);
 		}
 
+		List<JsonNode> tippList;
+		try (InputStream in = Thread.currentThread().getContextClassLoader().getResourceAsStream("preTransformTIPPs.json")) {
+			if (in == null) {
+				throw new RuntimeException("Cannot find resource file 'preTransformTIPPs.json'");
+			}
+			tippList = objectMapper.readValue(in, Argument.listOf(JsonNode.class));
+		} catch (Exception e) {
+			throw new RuntimeException("Failed to load or parse JSON", e);
+		}
+
 		// Save the source records based on the test packages we loaded in.
 		Mono.from(gokbFeedService.saveSourceRecordsFromPage(packageList, source)).cache().block();
+
+		// Save the source records based on the test packages we loaded in.
+		Mono.from(gokbFeedService.saveSourceRecordsFromPage(tippList, source)).cache().block();
 
 		// Act: Call the runPushable method to run runPushableRecursive()
 		Mono<Pushable> resultMono = Mono.from(pushService.runPushable(initialPushable));
@@ -275,6 +289,177 @@ public class TransformServiceTest {
 		JsonNode expectedJson;
 
 		try (InputStream in = getClass().getResourceAsStream("/postTransformPkgs.json")) {
+			expectedJson = objectMapper.readValue(in, JsonNode.class);
+		}
+
+		log.debug("Actual JSON: {}", objectMapper.writeValueAsString(actualJson.get("records")));
+		log.debug("Expected JSON: {}", objectMapper.writeValueAsString(expectedJson));
+
+		// Convert the expected ArrayNode to Sets of Json Nodes, which allows for comparison.
+		Set<JsonNode> actualSet = StreamSupport.stream(actualJson.get("records").values().spliterator(), false)
+			.collect(Collectors.toSet());
+
+		Set<JsonNode> expectedSet = StreamSupport.stream(expectedJson.values().spliterator(), false)
+			.collect(Collectors.toSet());
+
+		// Perform the comparison. This will fail if any fields have different values.
+		Assertions.assertEquals(expectedSet, actualSet);
+	}
+
+	@Test
+	void testTransformsTIPPtoPCI() throws IOException {
+		String PKG_TRANSFORM_NAME = "GOKb_TIPP_to_PCI_V1";
+		final UUID sourceId = UUID.randomUUID();
+		final UUID sourceTippId = UUID.randomUUID();
+		final UUID gokbId = UUID.randomUUID();
+		final UUID gokbTippId = UUID.randomUUID();
+		final UUID destinationId = UUID.randomUUID();
+		final UUID tenantId = UUID.randomUUID();
+
+		Gokb gokb = Gokb.builder()
+			.id(gokbId)
+			.baseUrl("https://gokbt.gbv.de")
+			.name("GOKB")
+			.build();
+
+		GokbSource source =  GokbSource.builder()
+			.gokb(gokb)
+			.id(sourceId)
+			.name("GOKB_PKG")
+			.gokbSourceType(GokbSourceType.PACKAGE)
+			.build();
+
+		Gokb gokbTIPP = Gokb.builder()
+			.id(gokbTippId)
+			.baseUrl("https://gokbt.gbv.de")
+			.name("GOKB")
+			.build();
+
+		GokbSource sourceTIPP =  GokbSource.builder()
+			.gokb(gokbTIPP)
+			.id(sourceTippId)
+			.name("GOKB_TIPP")
+			.gokbSourceType(GokbSourceType.TIPP)
+			.build();
+
+		FolioTenant tenant = FolioTenant.builder()
+			.id(tenantId)
+			.authType(FolioAuthType.NONE)
+			.baseUrl("")
+			.tenant("")
+			.name("")
+			.loginUser("")
+			.loginPassword("")
+			.build();
+
+		FolioDestination destination = FolioDestination.builder()
+			.folioTenant(tenant)
+			.name("")
+			.id(destinationId)
+			.destinationType(FolioDestinationType.PACKAGE)
+			.build();
+
+		JsonNode tippSpec = fileLoaderService.readJsonFile(TIPP_TRANSFORM_FILE, FileLoaderService.TRANSFORM_SPEC_PATH);
+
+		ProteusTransform pkgTransform = ProteusTransform.builder()
+			.id(Transform.generateUUID(PKG_TRANSFORM_NAME))
+			.source(ProteusSpecSource.STRING_SPEC)
+			.slug(PKG_TRANSFORM_NAME)
+			.name(PKG_TRANSFORM_NAME)
+			.spec(tippSpec)
+			.build();
+
+		// Save all of our test data to the db.
+		Mono.from(gokbDatabaseService.save(gokb)).block();
+		Mono.from(gokbDatabaseService.save(gokbTIPP)).block();
+		Mono.from(sourceService.ensureSource(source)).cache().block();
+		Mono.from(sourceService.ensureSource(sourceTIPP)).cache().block();
+		Mono.from(folioTenantDatabaseService.ensureFolioTenant(tenant)).block();
+		Mono.from(folioDestinationDatabaseService.save(destination)).cache().block();
+		Mono.from(transformService.saveOrUpdate(pkgTransform.getClass(), pkgTransform)).cache().block();
+
+		// The pushable needs genuine references to an existing source, destination, transform for all the repository methods to work.
+		PushTask initialPushable = PushTask.builder()
+			.id(UUID.randomUUID())
+			.transformId(pkgTransform.getId())
+			.transformType(pkgTransform.getClass())
+			.sourceId(source.getId())
+			.sourceType(GokbSource.class)
+			.destinationType(FolioDestination.class)
+			.destinationId(destinationId)
+			.footPointer(Instant.EPOCH) // These pointer dates will be re-assigned later on by the runPushable() method anyway.
+			.destinationHeadPointer(Instant.EPOCH)
+			.build();
+
+		// Configure the mocks to control the recursion
+		// Mocks for objects
+		DestinationClient<Destination> mockClient = mock(DestinationClient.class);
+		PushChunk mockChunk = mock(PushChunk.class);
+		PushSession mockSession = mock(PushSession.class);
+		UUID sessionId = UUID.randomUUID();
+
+		when(mockSession.getId()).thenReturn(sessionId);
+		when(mockChunk.getId()).thenReturn(sessionId);
+		when(destinationService.getClient(any(Destination.class)))
+			.thenAnswer(ans -> Mono.just(mockClient));
+		when(pushSessionDatabaseService.save(any(PushSession.class)))
+			.thenReturn(Mono.just(mockSession));
+		when(pushChunkDatabaseService.save(any(PushChunk.class)))
+			.thenReturn(Mono.just(mockChunk));
+		when(destinationService.push(any(), any(), any(JsonNode.class)))
+			.thenReturn(Mono.just(true));
+
+		PushService pushService = new PushService(
+			accessibleUrl,
+			sourceRecordDatabaseService,
+			pushableService,
+			destinationService,
+			pushSessionDatabaseService,
+			pushChunkDatabaseService,
+			embeddedServer,
+			transformService
+		);
+
+		// The goal here is to load in the test packages as JSON and save these as source records (using saveSourceRecordsFromPage).
+		// THEN processAndPushRecords should then be able to get those records by calling get1000SourceRecords
+		// and transform them, then attempt to push them to the destination. We capture the pushed record JSON and check it against a source of truth.
+		List<JsonNode> tippList;
+		try (InputStream in = Thread.currentThread().getContextClassLoader().getResourceAsStream("preTransformTIPPs.json")) {
+			if (in == null) {
+				throw new RuntimeException("Cannot find resource file 'preTransformTIPPs.json'");
+			}
+			tippList = objectMapper.readValue(in, Argument.listOf(JsonNode.class));
+		} catch (Exception e) {
+			throw new RuntimeException("Failed to load or parse JSON", e);
+		}
+
+		// Save the source records based on the test packages we loaded in.
+		Mono.from(gokbFeedService.saveSourceRecordsFromPage(tippList, source)).cache().block();
+
+		// Act: Call the runPushable method to run runPushableRecursive()
+		Mono<Pushable> resultMono = Mono.from(pushService.runPushable(initialPushable));
+
+		// Use StepVerifier to check runPushable method ran.
+		StepVerifier.create(resultMono)
+			.expectNextCount(1)
+			.verifyComplete();
+
+		// ArgumentCaptor can be used to capture the data passed to a mocked service method call, so we use it to capture
+		// the "json" sent in the .push() method.
+		ArgumentCaptor<JsonNode> jsonCaptor = ArgumentCaptor.forClass(JsonNode.class);
+
+		// Verify that the destination service's `push` method was called once.
+		verify(destinationService, times(1)).push(
+			any(),
+			any(),
+			jsonCaptor.capture()
+		);
+
+		// Get the captured JSON that would be pushed.
+		JsonNode actualJson = jsonCaptor.getValue();
+		JsonNode expectedJson;
+
+		try (InputStream in = getClass().getResourceAsStream("/postTransformTIPPs.json")) {
 			expectedJson = objectMapper.readValue(in, JsonNode.class);
 		}
 

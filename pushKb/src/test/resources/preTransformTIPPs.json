@@ -1,0 +1,342 @@
+[
+	{
+		"titlePublishers": [],
+		"titleType": "Journal",
+		"tippPackage": "org.gokb.cred.Package:856742",
+		"tippTitleName": "Metropolitan Museum of Art bulletin",
+		"lastUpdatedDisplay": "2018-10-17T14:42:36Z",
+		"hostPlatformUrl": "http://www.jstor.org",
+		"shortcode": "Metropolitan_Museum_of_Art_bulletin_2",
+		"uuid": "69a8c593-f271-4ea2-b0bd-682929bccb24",
+		"updater": "tipp",
+		"curatoryGroups": [
+			"ZDB"
+		],
+		"dateCreated": "2018-08-21T14:40:41Z",
+		"hostPlatformName": "JSTOR",
+		"hostPlatform": "org.gokb.cred.Platform:87418",
+		"titleIdentifiers": [
+			{
+				"baseUrl": "https://ld.zdb-services.de/resource/",
+				"namespace": "zdb",
+				"type": "",
+				"value": "2066744-9",
+				"namespaceName": "ZDB-ID"
+			},
+			{
+				"baseUrl": "https://portal.issn.org/resource/ISSN/",
+				"namespace": "issn",
+				"type": "isxn",
+				"value": "0026-1521",
+				"namespaceName": "p-ISSN"
+			},
+			{
+				"baseUrl": "https://portal.issn.org/resource/ISSN/",
+				"namespace": "eissn",
+				"type": "isxn",
+				"value": "2325-6915",
+				"namespaceName": "e-ISSN"
+			}
+		],
+		"id": 858242,
+		"prices": [],
+		"titleHistory": [],
+		"coverage": [
+			{
+				"coverageDepth": "",
+				"startIssue": "1",
+				"endVolume": "",
+				"startVolume": "1",
+				"coverageNote": "",
+				"embargo": "P4Y",
+				"endIssue": "",
+				"startDate": "1905-01-01"
+			}
+		],
+		"componentType": "TitleInstancePackagePlatform",
+		"hostPlatformUuid": "4fcdbb31-7ddf-4fc9-9002-4e31b68da516",
+		"tippTitle": "org.gokb.cred.JournalInstance:857288",
+		"identifiers": [
+			{
+				"baseUrl": "https://ld.zdb-services.de/resource/",
+				"namespace": "zdb",
+				"type": "",
+				"value": "2066744-9",
+				"namespaceName": "ZDB-ID"
+			},
+			{
+				"baseUrl": "https://portal.issn.org/resource/ISSN/",
+				"namespace": "issn",
+				"type": "isxn",
+				"value": "0026-1521",
+				"namespaceName": "p-ISSN"
+			}
+		],
+		"subjects": [],
+		"publicationType": "Serial",
+		"altname": [],
+		"tippPackageUuid": "56fc97f3-d8b6-4566-93b7-4c98031534c2",
+		"tippTitleMedium": "Journal",
+		"titleSubjects": [],
+		"url": "http://www.jstor.org/action/showPublication?journalCode=metrmuseartbull",
+		"tippTitleUuid": "6682f48e-0f2d-4cf7-a3d2-4093ca30e622",
+		"sortname": "Metropolitan Museum of Art bulletin",
+		"name": "Metropolitan Museum of Art bulletin",
+		"status": "Current",
+		"tippPackageName": "JSTOR : Arts & Sciences III Collection : NK"
+	},
+	{
+		"titlePublishers": [
+			{
+				"name": "Multi Science Publishing Company",
+				"id": 26439,
+				"uuid": "e5f67596-fc85-4dc9-bef4-99dffc55279e"
+			},
+			{
+				"name": "Multi Science Publishing Company",
+				"id": 26439,
+				"uuid": "e5f67596-fc85-4dc9-bef4-99dffc55279e"
+			},
+			{
+				"name": "Multi Science Publishing Company",
+				"id": 26439,
+				"uuid": "e5f67596-fc85-4dc9-bef4-99dffc55279e"
+			},
+			{
+				"name": "Multi Science Publishing Company",
+				"id": 26439,
+				"uuid": "e5f67596-fc85-4dc9-bef4-99dffc55279e"
+			},
+			{
+				"name": "Multi Science Publishing Company",
+				"id": 26439,
+				"uuid": "e5f67596-fc85-4dc9-bef4-99dffc55279e"
+			},
+			{
+				"name": "Multi Science Publishing Company",
+				"id": 26439,
+				"uuid": "e5f67596-fc85-4dc9-bef4-99dffc55279e"
+			},
+			{
+				"name": "Multi Science Publishing Company",
+				"id": 26439,
+				"uuid": "e5f67596-fc85-4dc9-bef4-99dffc55279e"
+			},
+			{
+				"name": "Multi Science Publishing Company",
+				"id": 26439,
+				"uuid": "e5f67596-fc85-4dc9-bef4-99dffc55279e"
+			},
+			{
+				"name": "Multi Science Publishing Company",
+				"id": 26439,
+				"uuid": "e5f67596-fc85-4dc9-bef4-99dffc55279e"
+			},
+			{
+				"name": "Multi Science Publishing Company",
+				"id": 26439,
+				"uuid": "e5f67596-fc85-4dc9-bef4-99dffc55279e"
+			},
+			{
+				"name": "Multi Science Publishing Company",
+				"id": 26439,
+				"uuid": "e5f67596-fc85-4dc9-bef4-99dffc55279e"
+			},
+			{
+				"name": "Multi Science Publishing Company",
+				"id": 26439,
+				"uuid": "e5f67596-fc85-4dc9-bef4-99dffc55279e"
+			},
+			{
+				"name": "Multi Science Publishing Company",
+				"id": 26439,
+				"uuid": "e5f67596-fc85-4dc9-bef4-99dffc55279e"
+			},
+			{
+				"name": "Multi Science Publishing Company",
+				"id": 26439,
+				"uuid": "e5f67596-fc85-4dc9-bef4-99dffc55279e"
+			},
+			{
+				"name": "Multi Science Publishing Company",
+				"id": 26439,
+				"uuid": "e5f67596-fc85-4dc9-bef4-99dffc55279e"
+			},
+			{
+				"name": "Sage",
+				"id": 85260,
+				"uuid": "184f831c-b2aa-4753-a85b-d9958b0c9333"
+			}
+		],
+		"titleType": "Journal",
+		"tippPackage": "org.gokb.cred.Package:1596919",
+		"tippTitleName": "Adsorption science & technology",
+		"lastUpdatedDisplay": "2019-05-12T12:06:00Z",
+		"hostPlatformUrl": "http://journals.sagepub.com",
+		"shortcode": "Adsorption_science_&_technology_3",
+		"uuid": "22002ee7-f796-4fbe-bc9a-c4ce1a03506b",
+		"updater": "tipp",
+		"curatoryGroups": [
+			"SuUB Bremen"
+		],
+		"dateCreated": "2019-05-12T12:06:00Z",
+		"hostPlatformName": "Sage",
+		"hostPlatform": "org.gokb.cred.Platform:87427",
+		"titleIdentifiers": [
+			{
+				"baseUrl": "https://ld.zdb-services.de/resource/",
+				"namespace": "zdb",
+				"type": "",
+				"value": "2017917-0",
+				"namespaceName": "ZDB-ID"
+			},
+			{
+				"baseUrl": "https://portal.issn.org/resource/ISSN/",
+				"namespace": "issn",
+				"type": "isxn",
+				"value": "0263-6174",
+				"namespaceName": "p-ISSN"
+			},
+			{
+				"baseUrl": "https://portal.issn.org/resource/ISSN/",
+				"namespace": "eissn",
+				"type": "isxn",
+				"value": "2048-4038",
+				"namespaceName": "e-ISSN"
+			},
+			{
+				"baseUrl": "https://ezb.uni-regensburg.de/detail.phtml?jour_id=",
+				"namespace": "ezb",
+				"type": "",
+				"value": "7768",
+				"namespaceName": "EZB-ID"
+			}
+		],
+		"id": 1597065,
+		"prices": [],
+		"titleHistory": [],
+		"coverage": [
+			{
+				"coverageDepth": "",
+				"startIssue": "1",
+				"endVolume": "",
+				"startVolume": "17",
+				"coverageNote": "Open Access ab 1999",
+				"embargo": "",
+				"endIssue": "",
+				"startDate": "1999-01-01"
+			}
+		],
+		"componentType": "TitleInstancePackagePlatform",
+		"hostPlatformUuid": "45666c80-7870-4132-9697-a293cdc99077",
+		"tippTitle": "org.gokb.cred.JournalInstance:1436709",
+		"identifiers": [
+			{
+				"baseUrl": "https://portal.issn.org/resource/ISSN/",
+				"namespace": "issn",
+				"type": "isxn",
+				"value": "0263-6174",
+				"namespaceName": "p-ISSN"
+			},
+			{
+				"baseUrl": "https://ld.zdb-services.de/resource/",
+				"namespace": "zdb",
+				"type": "",
+				"value": "2017917-0",
+				"namespaceName": "ZDB-ID"
+			},
+			{
+				"baseUrl": "https://portal.issn.org/resource/ISSN/",
+				"namespace": "eissn",
+				"type": "isxn",
+				"value": "2048-4038",
+				"namespaceName": "e-ISSN"
+			}
+		],
+		"subjects": [],
+		"publicationType": "Serial",
+		"altname": [],
+		"tippPackageUuid": "68b1c66f-95df-4286-9879-bc410699999e",
+		"tippTitleMedium": "Journal",
+		"titleSubjects": [],
+		"url": "http://journals.sagepub.com/home/adt",
+		"tippTitleUuid": "7a1078fa-01be-4756-a41b-c0a1baf8f884",
+		"sortname": "Adsorption science & technology",
+		"name": "Adsorption science & technology",
+		"status": "Retired",
+		"tippPackageName": "Sage Journals:Materials:Allianz:2016(2019)"
+	},
+	{
+		"titlePublishers": [
+			{
+				"name": "Apress",
+				"id": 65425,
+				"uuid": "a893d157-4df7-42e1-9758-7e7db996181a"
+			}
+		],
+		"titleType": "Book",
+		"titleFirstAuthor": "Andy Leonard",
+		"tippPackage": "org.gokb.cred.Package:4215807",
+		"tippTitleName": "Data Integration Life Cycle Management with SSIS",
+		"lastUpdatedDisplay": "2020-03-25T11:49:54Z",
+		"titleFirstEditor": "",
+		"hostPlatformUrl": "http://link.springer.com",
+		"shortcode": null,
+		"uuid": "12399c1f-60ae-4257-a887-bd9037775eb7",
+		"updater": "tipp",
+		"curatoryGroups": [],
+		"dateCreated": "2019-09-30T15:47:28Z",
+		"hostPlatformName": "SpringerLink",
+		"hostPlatform": "org.gokb.cred.Platform:87420",
+		"titleIdentifiers": [
+			{
+				"baseUrl": "https://doi.org/",
+				"namespace": "doi",
+				"type": "",
+				"value": "10.1007/978-1-4842-3276-7",
+				"namespaceName": "DOI"
+			},
+			{
+				"baseUrl": "",
+				"namespace": "isbn",
+				"type": "isxn",
+				"value": "9781484232767",
+				"namespaceName": "ISBN"
+			},
+			{
+				"baseUrl": "",
+				"namespace": "pisbn",
+				"type": "",
+				"value": "9781484232750",
+				"namespaceName": "Print-ISBN"
+			}
+		],
+		"id": 4215833,
+		"prices": [],
+		"titleHistory": [],
+		"titleImprint": "",
+		"componentType": "TitleInstancePackagePlatform",
+		"hostPlatformUuid": "7da0d0d0-b03f-4a84-bd41-a0cde1350154",
+		"tippTitle": "org.gokb.cred.BookInstance:4203849",
+		"titleDateFirstInPrint": "2018-01-01",
+		"identifiers": [],
+		"subjects": [],
+		"titleDateFirstOnline": "2018-01-01",
+		"publicationType": "Monograph",
+		"altname": [],
+		"tippPackageUuid": "0cf26375-b3a2-4b4b-8c5f-299edc5b2179",
+		"tippTitleMedium": "Book",
+		"titleSubjects": [],
+		"url": "http://doi.org/10.1007/978-1-4842-3276-7",
+		"tippTitleUuid": "59cded22-3050-4b01-acdf-326332d5f6eb",
+		"sortname": null,
+		"titleVolumeNumber": "",
+		"name": null,
+		"status": "Deleted",
+		"titleEdition": {
+			"differentiator": "1st ed.",
+			"statement": "1st ed."
+		},
+		"tippPackageName": "Springer:Ebooks:ProfApplComputing:2018"
+	}
+]

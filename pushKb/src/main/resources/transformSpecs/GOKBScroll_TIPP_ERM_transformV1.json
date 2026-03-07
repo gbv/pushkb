@@ -23,7 +23,67 @@
 			"monographEdition": "$.titleEdition.statement",
 			"monographVolume": "$.titleVolumeNumber",
 			"accessStart": "$.accessStartDate",
-			"accessEnd": "$.accessEndDate",
+			"accessEnd": {
+				"#type": "switch",
+				"value": "$.status",
+				"cases": {
+					"Current": "$.accessEndDate",
+					"Retired": {
+						"#type": "fallback",
+						"strategies": [
+							{
+								"#type": "require_throw",
+								"value": {
+									"#type": "date_format",
+									"value": {
+										"#type": "date_parse",
+										"value": "$.accessEndDate",
+										"format": "yyyy-MM-dd"
+									},
+									"format": "yyyy-MM-dd"
+								}
+							},
+							{
+								"#type": "date_format",
+								"value": {
+									"#type": "date_parse",
+									"value": "$.lastUpdatedDisplay",
+									"format": "yyyy-MM-dd'T'HH:mm:ss'Z'"
+								},
+								"format": "yyyy-MM-dd"
+							}
+						]
+					}
+				}
+			},
+			"removedTimestamp": {
+				"#type": "switch",
+				"value": "$.status",
+				"cases": {
+					"Deleted": {
+						"#type": "fallback",
+						"strategies": [
+							{
+								"#type": "date_to_millis",
+								"value": {
+									"#type": "require_throw",
+									"value": {
+										"#type": "date_parse",
+										"value": "$.lastUpdatedDisplay",
+										"format": "yyyy-MM-dd'T'HH:mm:ss'Z'"
+									}
+								}
+							},
+							{
+								"#type": "date_to_millis",
+								"value": {
+									"#type": "date_now"
+								}
+							}
+						]
+					}
+				}
+			},
 			"instanceIdentifiers": {
 				"#type": "for_each",
 				"values": "$.identifiers[?(@.namespace != 'pissn' && @.namespace != 'issn' && @.namespace != 'pisbn')]",
