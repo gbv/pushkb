@@ -32,7 +32,7 @@
 						"#type": "fallback",
 						"strategies": [
 							{
-								"#type": "require_throw",
+								"#type": "require",
 								"value": {
 									"#type": "date_format",
 									"value": {
@@ -66,7 +66,7 @@
 							{
 								"#type": "date_to_millis",
 								"value": {
-									"#type": "require_throw",
+									"#type": "require",
 									"value": {
 										"#type": "date_parse",
 										"value": "$.lastUpdatedDisplay",
