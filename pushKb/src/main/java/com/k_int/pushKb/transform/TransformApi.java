@@ -1,4 +1,4 @@
-package com.k_int.pushKb.transform.api;
+package com.k_int.pushKb.transform;
 
 import io.micronaut.data.model.Page;
 import io.micronaut.data.model.Pageable;

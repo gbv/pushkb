@@ -32,12 +32,11 @@ public class ProteusServiceTest {
 
 
 	@Test
-	void shouldHandleTIPPtoPCI() throws IOException {
+	void shouldConvertJsonToJson() throws IOException {
 		final ProteusService proteusService = new ProteusService(objectMapper, fileLoaderService);
 		final String PKG_TRANSFORM_FILE = "GOKBScroll_TIPP_ERM_transformV1.json";
 		JsonNode pkgSpec = fileLoaderService.readJsonFile(PKG_TRANSFORM_FILE, FileLoaderService.TRANSFORM_SPEC_PATH);
 		ComponentSpec<JsonNode> spec = proteusService.loadSpec(pkgSpec);
-//		ComponentSpec<JsonNode> spec = proteusService.loadSpec(PKG_TRANSFORM_FILE);
 
 		List<JsonNode> tipp;
 		try (InputStream in = Thread.currentThread().getContextClassLoader().getResourceAsStream("preTransformTIPPs.json")) {
@@ -49,6 +48,7 @@ public class ProteusServiceTest {
 			throw new RuntimeException("Failed to load or parse JSON", e);
 		}
 
+		// Should this be included in the preTransformJson?
 		HashMap<String, JsonNode> preTransformJsonMap = new HashMap<>(Map.ofEntries(
 			new AbstractMap.SimpleEntry<>("sessionId", JsonNode.createStringNode("testSessionId")),
 			new AbstractMap.SimpleEntry<>("chunkId", JsonNode.createStringNode("testchunkId")),
@@ -63,7 +63,6 @@ public class ProteusServiceTest {
 		}
 
 		JsonNode actualOutput = proteusService.convert(spec, JsonNode.createObjectNode(preTransformJsonMap));
-
 
 		Set<JsonNode> actualSet = StreamSupport.stream(actualOutput.get("records").values().spliterator(), false)
 			.collect(Collectors.toSet());

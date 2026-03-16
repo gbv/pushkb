@@ -1,43 +1,223 @@
-[
-	{
-		"url": "http://www.jstor.org/action/showPublication?journalCode=metrmuseartbull",
-		"title": "Metropolitan Museum of Art bulletin",
-		"embargo": "P4Y",
-		"coverage": [
-			{
-				"endIssue": "",
-				"endVolume": "",
-				"startDate": "1905-01-01",
-				"startIssue": "1",
-				"startVolume": "1"
-			}
-		],
-		"platformUrl": "http://www.jstor.org",
-		"platformName": "JSTOR",
-		"coverageDepth": "",
-		"instanceMedia": "Serial",
-		"instanceMedium": "Electronic",
-		"sourceIdentifier": "69a8c593-f271-4ea2-b0bd-682929bccb24",
-		"contentItemPackage": {
-			"header": {
-				"packageName": "JSTOR : Arts & Sciences III Collection : NK",
-				"packageSlug": "56fc97f3-d8b6-4566-93b7-4c98031534c2",
-				"packageSource": "GOKb"
-			}
-		},
-		"instanceIdentifiers": [
-			{
-				"value": "2066744-9",
-				"namespace": "zdb"
-			}
-		],
-		"instancePublicationMedia": "Journal",
-		"sourceIdentifierNamespace": "GoKB",
-		"siblingInstanceIdentifiers": [
-			{
-				"value": "0026-1521",
-				"namespace": "issn"
-			}
-		]
+[ {
+	"title" : "Journal of algorithms & computational technology",
+	"platformUrl" : "http://journals.sagepub.com",
+	"url" : "http//journals.sagepub.com/home/act",
+	"sourceIdentifierNamespace" : "GoKB",
+	"sourceIdentifier" : "333d8aaa-b384-43b0-bf0a-653c050e95d6",
+	"instanceMedia" : "Serial",
+	"instanceMedium" : "Electronic",
+	"instancePublicationMedia" : "Journal",
+	"platformName" : "Sage",
+	"accessEnd" : "2019-05-12",
+	"instanceIdentifiers" : [ {
+		"namespace" : "zdb",
+		"value" : "2478205-1"
+	}, {
+		"namespace" : "eissn",
+		"value" : "1748-3026"
+	} ],
+	"siblingInstanceIdentifiers" : [ {
+		"namespace" : "issn",
+		"value" : "1748-3018"
+	} ],
+	"contentItemPackage" : {
+		"header" : {
+			"packageSource" : "GOKb",
+			"packageSlug" : "68b1c66f-95df-4286-9879-bc410699999e",
+			"packageName" : "Sage Journals:Materials:Allianz:2016(2019)"
+		}
+	},
+	"coverage" : [ {
+		"startIssue" : "1",
+		"startDate" : "2007-01-01",
+		"startVolume" : "1",
+		"endIssue" : "",
+		"endVolume" : ""
+	} ],
+	"coverageDepth" : "",
+	"embargo" : ""
+}, {
+	"title" : "Journal of biophysical and biochemical cytology",
+	"platformUrl" : "https://rupress.org",
+	"url" : "https://rupress.org/jcb",
+	"sourceIdentifierNamespace" : "GoKB",
+	"sourceIdentifier" : "d0a3e0a0-fea5-4ea0-a138-97540bf6ef3d",
+	"instanceMedia" : "Serial",
+	"instanceMedium" : "Electronic",
+	"instancePublicationMedia" : "Journal",
+	"platformName" : "Rockefeller University Press",
+	"accessStart" : "1955-01-01",
+	"accessEnd" : "2025-08-16",
+	"instanceIdentifiers" : [ {
+		"namespace" : "zdb",
+		"value" : "2226203-9"
+	} ],
+	"siblingInstanceIdentifiers" : [ {
+		"namespace" : "issn",
+		"value" : "0095-9901"
+	} ],
+	"contentItemPackage" : {
+		"header" : {
+			"packageSource" : "GOKb",
+			"packageSlug" : "6bb1bea9-ffaf-4f4a-a62f-715a9e9c1d5b",
+			"packageName" : "Rockefeller University Press:ZBMed-Konsortium"
+		}
+	},
+	"coverage" : [ {
+		"startIssue" : "1",
+		"startDate" : "1955-01-01",
+		"startVolume" : "1",
+		"endIssue" : "3",
+		"endDate" : "1961-12-31",
+		"endVolume" : "11"
+	} ],
+	"coverageDepth" : "Fulltext",
+	"embargo" : ""
+}, {
+	"platformUrl" : "https://onlinelibrary.wiley.com/",
+	"url" : "https://onlinelibrary.wiley.com/journal/15206750",
+	"sourceIdentifierNamespace" : "GoKB",
+	"sourceIdentifier" : "ea4db2a6-4e05-4afb-8af2-70b693e741f7",
+	"instanceMedia" : "Serial",
+	"instanceMedium" : "Electronic",
+	"platformName" : "Wiley Online Library",
+	"contentItemPackage" : {
+		"header" : {
+			"packageSource" : "GOKb",
+			"packageSlug" : "89d493cb-cf3b-4a44-845c-f7e64d4c07c3",
+			"packageName" : "Wiley:Journals:DEAL:2019(all journals)"
+		}
 	}
-]
+}, {
+	"platformUrl" : "http://www.tandfonline.com",
+	"url" : "https://www.tandfonline.com/loi/rabr20",
+	"sourceIdentifierNamespace" : "GoKB",
+	"sourceIdentifier" : "19d20779-d1fe-4b27-ace3-4baacb6b0597",
+	"instanceMedia" : "Serial",
+	"instanceMedium" : "Electronic",
+	"instancePublicationMedia" : "Journal",
+	"platformName" : "Taylor & Francis Online",
+	"accessStart" : "1998-01-01",
+	"accessEnd" : "2021-08-18",
+	"contentItemPackage" : {
+		"header" : {
+			"packageSource" : "GOKb",
+			"packageSlug" : "dc8298d8-a633-4991-8354-108ad4c52033",
+			"packageName" : "TestForAccessDates:TestForAccessDates"
+		}
+	},
+	"coverage" : [ {
+		"startIssue" : "",
+		"startDate" : "1998-01-01",
+		"startVolume" : "28",
+		"endIssue" : "",
+		"endVolume" : ""
+	} ],
+	"coverageDepth" : "Fulltext",
+	"embargo" : "P1Y"
+}, {
+	"title" : "Metropolitan Museum of Art bulletin",
+	"platformUrl" : "http://www.jstor.org",
+	"url" : "http://www.jstor.org/action/showPublication?journalCode=metrmuseartbull",
+	"sourceIdentifierNamespace" : "GoKB",
+	"sourceIdentifier" : "69a8c593-f271-4ea2-b0bd-682929bccb24",
+	"instanceMedia" : "Serial",
+	"instanceMedium" : "Electronic",
+	"instancePublicationMedia" : "Journal",
+	"platformName" : "JSTOR",
+	"instanceIdentifiers" : [ {
+		"namespace" : "zdb",
+		"value" : "2066744-9"
+	} ],
+	"siblingInstanceIdentifiers" : [ {
+		"namespace" : "issn",
+		"value" : "0026-1521"
+	} ],
+	"contentItemPackage" : {
+		"header" : {
+			"packageSource" : "GOKb",
+			"packageSlug" : "56fc97f3-d8b6-4566-93b7-4c98031534c2",
+			"packageName" : "JSTOR :Arts & Sciences III Collection :NK"
+		}
+	},
+	"coverage" : [ {
+		"startIssue" : "1",
+		"startDate" : "1905-01-01",
+		"startVolume" : "1",
+		"endIssue" : "",
+		"endVolume" : ""
+	} ],
+	"coverageDepth" : "",
+	"embargo" : "P4Y"
+}, {
+	"title" : "Laboratory production of cattle embryos",
+	"platformUrl" : "https://cabi.org",
+	"url" : "https://www.cabidigitallibrary.org/doi/book/10.1079/9780851996660.0000",
+	"sourceIdentifierNamespace" : "GoKB",
+	"sourceIdentifier" : "5d06cc9a-8ee3-46e3-94bb-1cd929624335",
+	"instanceMedia" : "Monograph",
+	"instanceMedium" : "Electronic",
+	"instancePublicationMedia" : "Book",
+	"firstAuthor" : "",
+	"firstEditor" : "Gordon",
+	"platformName" : "CABI",
+	"dateMonographPublishedPrint" : "2003-01-01",
+	"dateMonographPublished" : "2003-09-22",
+	"monographEdition" : "2.0",
+	"monographVolume" : "",
+	"accessStart" : "2025-11-01",
+	"accessEnd" : "2026-10-31",
+	"instanceIdentifiers" : [ {
+		"namespace" : "isbn",
+		"value" : "9780851998480"
+	}, {
+		"namespace" : "doi",
+		"value" : "10.1079/9780851996660.0000"
+	} ],
+	"siblingInstanceIdentifiers" : [ {
+		"namespace" : "pisbn",
+		"value" : "9780851996660"
+	} ],
+	"contentItemPackage" : {
+		"header" : {
+			"packageSource" : "GOKb",
+			"packageSlug" : "e50d7932-4ecd-4914-9b47-e82b74be0511",
+			"packageName" : "CABI:EBS:2025/2026 (TUM)"
+		}
+	}
+}, {
+	"title" : "Science, Art and Neuroethics : Transdisciplinary Collaborations to Foster Public Engagement",
+	"platformUrl" : "https://elibrary.utb.de",
+	"url" : "https://elibrary.utb.de/doi/book/10.5555/9783839441763",
+	"sourceIdentifierNamespace" : "GoKB",
+	"sourceIdentifier" : "cb6e7fbe-6fc2-417f-88e0-c638d2f87d6e",
+	"instanceMedia" : "Monograph",
+	"instanceMedium" : "Electronic",
+	"instancePublicationMedia" : "Book",
+	"firstAuthor" : "",
+	"firstEditor" : "Bessert-Nettelbeck",
+	"platformName" : "utb eLibrary",
+	"dateMonographPublishedPrint" : "2029-12-20",
+	"dateMonographPublished" : "2029-12-20",
+	"monographEdition" : "1. Edition",
+	"monographVolume" : "",
+	"accessStart" : "2029-12-20",
+	"instanceIdentifiers" : [ {
+		"namespace" : "isbn",
+		"value" : "9783839441763"
+	}, {
+		"namespace" : "utb",
+		"value" : "10.5555/9783839441763"
+	} ],
+	"siblingInstanceIdentifiers" : [ {
+		"namespace" : "pisbn",
+		"value" : "9783837641769"
+	} ],
+	"contentItemPackage" : {
+		"header" : {
+			"packageSource" : "GOKb",
+			"packageSlug" : "1d06b6b4-a73b-478f-84ef-6ef5c905ef97",
+			"packageName" : "utb: scholars-e-library: Lizenzierter Bestand (THWS)"
+		}
+	}
+} ]

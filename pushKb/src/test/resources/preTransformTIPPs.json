@@ -1,5 +1,404 @@
 [
 	{
+		"titlePublishers": [
+			{
+				"name": "Multi Science Publishing Company",
+				"id": 26439,
+				"uuid": "e5f67596-fc85-4dc9-bef4-99dffc55279e"
+			},
+			{
+				"name": "Multi Science Publishing Company",
+				"id": 26439,
+				"uuid": "e5f67596-fc85-4dc9-bef4-99dffc55279e"
+			},
+			{
+				"name": "Multi Science Publishing Company",
+				"id": 26439,
+				"uuid": "e5f67596-fc85-4dc9-bef4-99dffc55279e"
+			},
+			{
+				"name": "Multi Science Publishing Company",
+				"id": 26439,
+				"uuid": "e5f67596-fc85-4dc9-bef4-99dffc55279e"
+			},
+			{
+				"name": "Multi Science Publishing Company",
+				"id": 26439,
+				"uuid": "e5f67596-fc85-4dc9-bef4-99dffc55279e"
+			},
+			{
+				"name": "Multi Science Publishing Company",
+				"id": 26439,
+				"uuid": "e5f67596-fc85-4dc9-bef4-99dffc55279e"
+			},
+			{
+				"name": "Multi Science Publishing Company",
+				"id": 26439,
+				"uuid": "e5f67596-fc85-4dc9-bef4-99dffc55279e"
+			},
+			{
+				"name": "Multi Science Publishing Company",
+				"id": 26439,
+				"uuid": "e5f67596-fc85-4dc9-bef4-99dffc55279e"
+			},
+			{
+				"name": "Multi Science Publishing Company",
+				"id": 26439,
+				"uuid": "e5f67596-fc85-4dc9-bef4-99dffc55279e"
+			},
+			{
+				"name": "Multi Science Publishing Company",
+				"id": 26439,
+				"uuid": "e5f67596-fc85-4dc9-bef4-99dffc55279e"
+			},
+			{
+				"name": "Multi SciencePublishing Company",
+				"id": 26439,
+				"uuid": "e5f67596-fc85-4dc9-bef4-99dffc55279e"
+			},
+			{
+				"name": "Multi Science Publishing Company",
+				"id": 26439,
+				"uuid": "e5f67596-fc85-4dc9-bef4-99dffc55279e"
+			},
+			{
+				"name": "Multi Science Publishing Company",
+				"id": 26439,
+				"uuid": "e5f67596-fc85-4dc9-bef4-99dffc55279e"
+			},
+			{
+				"name": "Multi Science Publishing Company",
+				"id": 26439,
+				"uuid": "e5f67596-fc85-4dc9-bef4-99dffc55279e"
+			},
+			{
+				"name": "Multi Science Publishing Company",
+				"id": 26439,
+				"uuid": "e5f67596-fc85-4dc9-bef4-99dffc55279e"
+			},
+			{
+				"name": "Sage",
+				"id": 85260,
+				"uuid": "184f831c-b2aa-4753-a85b-d9958b0c9333"
+			}
+		],
+		"titleType": "Journal",
+		"tippPackage": "org.gokb.cred.Package:1596919",
+		"tippTitleName": "Journal of algorithms & computational technology",
+		"lastUpdatedDisplay": "2019-05-12T12:06:00Z",
+		"hostPlatformUrl": "http://journals.sagepub.com",
+		"shortcode": "Journal_of_algorithms_&_computational_technology_3",
+		"uuid": "333d8aaa-b384-43b0-bf0a-653c050e95d6",
+		"updater": "tipp",
+		"curatoryGroups": [
+			"SuUB Bremen"
+		],
+		"dateCreated": "2019-05-12T12:06:00Z",
+		"hostPlatformName": "Sage",
+		"hostPlatform": "org.gokb.cred.Platform:87427",
+		"titleIdentifiers": [
+			{
+				"baseUrl": "https://ld.zdb-services.de/resource/",
+				"namespace": "zdb",
+				"type": "",
+				"value": "2478205-1",
+				"namespaceName": "ZDB-ID"
+			},
+			{
+				"baseUrl": "https://portal.issn.org/resource/ISSN/",
+				"namespace": "issn",
+				"type": "isxn",
+				"value": "1748-3018",
+				"namespaceName": "p-ISSN"
+			},
+			{
+				"baseUrl": "https://portal.issn.org/resource/ISSN/",
+				"namespace": "eissn",
+				"type": "isxn",
+				"value": "1748-3026",
+				"namespaceName": "e-ISSN"
+			},
+			{
+				"baseUrl": "https://ezb.uni-regensburg.de/detail.phtml?jour_id=",
+				"namespace": "ezb",
+				"type": "",
+				"value": "67292",
+				"namespaceName": "EZB-ID"
+			},
+			{
+				"baseUrl": "https://portal.issn.org/resource/ISSN/",
+				"namespace": "issn",
+				"type": "isxn",
+				"value": "1748-3026",
+				"namespaceName": "p-ISSN"
+			}
+		],
+		"id": 1596946,
+		"prices": [],
+		"titleHistory": [],
+		"coverage": [
+			{
+				"coverageDepth": "",
+				"startIssue": "1",
+				"endVolume": "",
+				"startVolume": "1",
+				"coverageNote": "Open Access",
+				"embargo": "",
+				"endIssue": "",
+				"startDate": "2007-01-01"
+			}
+		],
+		"componentType": "TitleInstancePackagePlatform",
+		"hostPlatformUuid": "45666c80-7870-4132-9697-a293cdc99077",
+		"tippTitle": "org.gokb.cred.JournalInstance:1436069",
+		"identifiers": [
+			{
+				"baseUrl": "https://ld.zdb-services.de/resource/",
+				"namespace": "zdb",
+				"type": "",
+				"value": "2478205-1",
+				"namespaceName": "ZDB-ID"
+			},
+			{
+				"baseUrl": "https://portal.issn.org/resource/ISSN/",
+				"namespace": "issn",
+				"type": "isxn",
+				"value": "1748-3018",
+				"namespaceName": "p-ISSN"
+			},
+			{
+				"baseUrl": "https://portal.issn.org/resource/ISSN/",
+				"namespace": "eissn",
+				"type": "isxn",
+				"value": "1748-3026",
+				"namespaceName": "e-ISSN"
+			}
+		],
+		"subjects": [],
+		"publicationType": "Serial",
+		"altname": [],
+		"tippPackageUuid": "68b1c66f-95df-4286-9879-bc410699999e",
+		"tippTitleMedium": "Journal",
+		"titleSubjects": [],
+		"url": "http//journals.sagepub.com/home/act",
+		"tippTitleUuid": "51897463-a9f4-4775-830f-f2622addb7b0",
+		"sortname": "Journal of algorithms & computational technology",
+		"name": "Journal of algorithms & computational technology",
+		"status": "Retired",
+		"tippPackageName": "Sage Journals:Materials:Allianz:2016(2019)"
+	},
+	{
+		"titlePublishers": [],
+		"titleType": "Journal",
+		"tippPackage": "org.gokb.cred.Package:38207748",
+		"tippTitleName": "The Journal of Biophysical and Biochemical Cytology",
+		"lastUpdatedDisplay": "2025-08-16T02:00:04Z",
+		"hostPlatformUrl": "https://rupress.org",
+		"accessStartDate": "1955-01-01",
+		"shortcode": "Journal_of_biophysical_and_biochemical_cytology",
+		"uuid": "d0a3e0a0-fea5-4ea0-a138-97540bf6ef3d",
+		"updater": "tipp",
+		"curatoryGroups": [
+			"SUB Göttingen"
+		],
+		"dateCreated": "2025-08-15T11:17:52Z",
+		"hostPlatformName": "Rockefeller University Press",
+		"hostPlatform": "org.gokb.cred.Platform:38207739",
+		"titleIdentifiers": [
+			{
+				"baseUrl": "https://portal.issn.org/resource/ISSN/",
+				"namespace": "issn",
+				"type": "isxn",
+				"value": "0095-9901",
+				"namespaceName": "p-ISSN"
+			},
+			{
+				"baseUrl": "https://ld.zdb-services.de/resource/",
+				"namespace": "zdb",
+				"type": "",
+				"value": "2226203-9",
+				"namespaceName": "ZDB-ID"
+			}
+		],
+		"id": 38207790,
+		"prices": [],
+		"titleHistory": [],
+		"coverage": [
+			{
+				"coverageDepth": "Fulltext",
+				"startIssue": "1",
+				"endDate": "1961-12-31",
+				"endVolume": "11",
+				"startVolume": "1",
+				"coverageNote": "",
+				"embargo": "",
+				"endIssue": "3",
+				"startDate": "1955-01-01"
+			}
+		],
+		"componentType": "TitleInstancePackagePlatform",
+		"hostPlatformUuid": "8ad4afb7-6cc5-4a34-8bd9-eaad4b06f2cd",
+		"tippTitle": "org.gokb.cred.JournalInstance:9250964",
+		"identifiers": [
+			{
+				"baseUrl": "https://ld.zdb-services.de/resource/",
+				"namespace": "zdb",
+				"type": "",
+				"value": "2226203-9",
+				"namespaceName": "ZDB-ID"
+			},
+			{
+				"baseUrl": "https://portal.issn.org/resource/ISSN/",
+				"namespace": "issn",
+				"type": "isxn",
+				"value": "0095-9901",
+				"namespaceName": "p-ISSN"
+			}
+		],
+		"subjects": [],
+		"publicationType": "Serial",
+		"altname": [],
+		"accessEndDate": "1961-12-31",
+		"tippPackageUuid": "6bb1bea9-ffaf-4f4a-a62f-715a9e9c1d5b",
+		"tippTitleMedium": "Journal",
+		"titleSubjects": [],
+		"url": "https://rupress.org/jcb",
+		"tippTitleUuid": "95e287c1-cf86-4b58-9575-6bb8884cba5e",
+		"sortname": "Journal of biophysical and biochemical cytology",
+		"name": "Journal of biophysical and biochemical cytology",
+		"status": "Retired",
+		"tippPackageName": "Rockefeller University Press:ZBMed-Konsortium"
+	},
+	{
+		"titlePublishers": [],
+		"titleType": "Unknown",
+		"tippPackage": "org.gokb.cred.Package:2425341",
+		"lastUpdatedDisplay": "2019-09-20T10:20:04Z",
+		"hostPlatformUrl": "https://onlinelibrary.wiley.com/",
+		"shortcode": null,
+		"uuid": "ea4db2a6-4e05-4afb-8af2-70b693e741f7",
+		"updater": "tipp",
+		"curatoryGroups": [],
+		"dateCreated": "2019-09-20T10:20:04Z",
+		"hostPlatformName": "Wiley Online Library",
+		"hostPlatform": "org.gokb.cred.Platform:835765",
+		"id": 2552565,
+		"prices": [],
+		"titleHistory": [],
+		"componentType": "TitleInstancePackagePlatform",
+		"hostPlatformUuid": "852395ff-78d1-4d3f-b059-7abdd149b4e0",
+		"identifiers": [],
+		"subjects": [],
+		"publicationType": "Serial",
+		"altname": [],
+		"tippPackageUuid": "89d493cb-cf3b-4a44-845c-f7e64d4c07c3",
+		"url": "https://onlinelibrary.wiley.com/journal/15206750",
+		"sortname": null,
+		"name": null,
+		"status": "Current",
+		"tippPackageName": "Wiley:Journals:DEAL:2019(all journals)"
+	},
+	{
+		"titlePublishers": [
+			{
+				"name": "Routledge",
+				"id": 9819701,
+				"uuid": "88533101-ea6d-4e94-9f85-946c2f545cc7"
+			}
+		],
+		"titleType": "Journal",
+		"tippPackage": "org.gokb.cred.Package:2138489",
+		"tippTitleName": "Accounting and business research",
+		"lastUpdatedDisplay": "2021-08-18T11:17:58Z",
+		"hostPlatformUrl": "http://www.tandfonline.com",
+		"accessStartDate": "1998-01-01",
+		"shortcode": null,
+		"uuid": "19d20779-d1fe-4b27-ace3-4baacb6b0597",
+		"updater": "tipp",
+		"curatoryGroups": [
+			"ZBW"
+		],
+		"dateCreated": "2019-09-13T16:08:27Z",
+		"hostPlatformName": "Taylor & Francis Online",
+		"hostPlatform": "org.gokb.cred.Platform:87401",
+		"titleIdentifiers": [
+			{
+				"baseUrl": "https://ld.zdb-services.de/resource/",
+				"namespace": "zdb",
+				"type": "",
+				"value": "2065743-2",
+				"namespaceName": "ZDB-ID"
+			},
+			{
+				"baseUrl": "https://portal.issn.org/resource/ISSN/",
+				"namespace": "issn",
+				"type": "isxn",
+				"value": "0001-4788",
+				"namespaceName": "p-ISSN"
+			},
+			{
+				"baseUrl": "https://portal.issn.org/resource/ISSN/",
+				"namespace": "eissn",
+				"type": "isxn",
+				"value": "2159-4260",
+				"namespaceName": "e-ISSN"
+			},
+			{
+				"baseUrl": "https://ezb.uni-regensburg.de/detail.phtml?jour_id=",
+				"namespace": "ezb",
+				"type": "",
+				"value": "151078",
+				"namespaceName": "EZB-ID"
+			},
+			{
+				"baseUrl": "",
+				"namespace": "taylorandfrancis",
+				"type": "ttl_prv",
+				"value": "151078",
+				"namespaceName": "Taylor & Francis"
+			},
+			{
+				"baseUrl": "",
+				"namespace": "taylorandfrancis",
+				"type": "ttl_prv",
+				"value": "rabr20",
+				"namespaceName": "Taylor & Francis"
+			}
+		],
+		"id": 2138523,
+		"prices": [],
+		"titleHistory": [],
+		"coverage": [
+			{
+				"coverageDepth": "Fulltext",
+				"startIssue": "",
+				"endVolume": "",
+				"startVolume": "28",
+				"coverageNote": "",
+				"embargo": "P1Y",
+				"endIssue": "",
+				"startDate": "1998-01-01"
+			}
+		],
+		"componentType": "TitleInstancePackagePlatform",
+		"hostPlatformUuid": "e7e85839-95e6-494e-8b3a-ce5ecad0a091",
+		"tippTitle": "org.gokb.cred.JournalInstance:1361530",
+		"identifiers": [],
+		"subjects": [],
+		"publicationType": "Serial",
+		"altname": [],
+		"accessEndDate": "2018-12-31",
+		"tippPackageUuid": "dc8298d8-a633-4991-8354-108ad4c52033",
+		"tippTitleMedium": "Journal",
+		"titleSubjects": [],
+		"url": "https://www.tandfonline.com/loi/rabr20",
+		"tippTitleUuid": "16b128d7-6a00-46bd-9a2a-4737a3bced4d",
+		"sortname": null,
+		"name": null,
+		"status": "Retired",
+		"tippPackageName": "TestForAccessDates:TestForAccessDates"
+	},
+	{
 		"titlePublishers": [],
 		"titleType": "Journal",
 		"tippPackage": "org.gokb.cred.Package:856742",
@@ -83,6 +482,218 @@
 		"sortname": "Metropolitan Museum of Art bulletin",
 		"name": "Metropolitan Museum of Art bulletin",
 		"status": "Current",
-		"tippPackageName": "JSTOR : Arts & Sciences III Collection : NK"
+		"tippPackageName": "JSTOR :Arts & Sciences III Collection :NK"
+	},
+	{
+		"titlePublishers": [
+			{
+				"name": "Centre for Agriculture and Biosciences International",
+				"id": 86201,
+				"uuid": "458b4d8a-fab8-4aaf-9209-3d94747ab398"
+			}
+		],
+		"titleType": "Book",
+		"titleFirstAuthor": "",
+		"tippPackage": "org.gokb.cred.Package:67039885",
+		"tippTitleName": "Laboratory production of cattle embryos",
+		"lastUpdatedDisplay": "2026-03-04T07:19:00Z",
+		"titleFirstEditor": "Gordon",
+		"hostPlatformUrl": "https://cabi.org",
+		"editionStatement": "2",
+		"accessStartDate": "2025-11-01",
+		"dateFirstOnline": "2003-09-22",
+		"shortcode": "Laboratory_production_of_cattle_embryos_3",
+		"uuid": "5d06cc9a-8ee3-46e3-94bb-1cd929624335",
+		"updater": "tipp",
+		"curatoryGroups": [
+			"TU München"
+		],
+		"dateCreated": "2026-01-19T15:56:48Z",
+		"hostPlatformName": "CABI",
+		"hostPlatform": "org.gokb.cred.Platform:106324",
+		"titleIdentifiers": [
+			{
+				"baseUrl": "",
+				"namespace": "pisbn",
+				"type": "isxn",
+				"value": "9780851996660",
+				"namespaceName": "Print-ISBN"
+			},
+			{
+				"baseUrl": "",
+				"namespace": "isbn",
+				"type": "isxn",
+				"value": "9780851998480",
+				"namespaceName": "ISBN"
+			},
+			{
+				"baseUrl": "https://doi.org/",
+				"namespace": "doi",
+				"type": "",
+				"value": "10.1079/9780851996660.0000",
+				"namespaceName": "DOI"
+			}
+		],
+		"id": 67044339,
+		"prices": [],
+		"titleHistory": [],
+		"titleImprint": "",
+		"firstEditor": "Gordon",
+		"componentType": "TitleInstancePackagePlatform",
+		"hostPlatformUuid": "fb3a4ac8-216a-4409-b16c-e97a14b1779a",
+		"tippTitle": "org.gokb.cred.BookInstance:62951616",
+		"dateFirstInPrint": "2003-01-01",
+		"titleDateFirstInPrint": "2003-01-01",
+		"identifiers": [
+			{
+				"baseUrl": "",
+				"normval": "9780851998480",
+				"namespace": "isbn",
+				"type": "isxn",
+				"value": "9780851998480",
+				"namespaceName": "ISBN"
+			},
+			{
+				"baseUrl": "",
+				"normval": "9780851996660",
+				"namespace": "pisbn",
+				"type": "isxn",
+				"value": "9780851996660",
+				"namespaceName": "Print-ISBN"
+			},
+			{
+				"baseUrl": "https://doi.org/",
+				"normval": "10107997808519966600000",
+				"namespace": "doi",
+				"type": "",
+				"value": "10.1079/9780851996660.0000",
+				"namespaceName": "DOI"
+			}
+		],
+		"subjects": [],
+		"titleDateFirstOnline": "2003-09-22",
+		"publicationType": "Monograph",
+		"altname": [],
+		"accessEndDate": "2026-10-31",
+		"tippPackageUuid": "e50d7932-4ecd-4914-9b47-e82b74be0511",
+		"tippTitleMedium": "Book",
+		"titleSubjects": [],
+		"url": "https://www.cabidigitallibrary.org/doi/book/10.1079/9780851996660.0000",
+		"tippTitleUuid": "4411eaf6-5f86-4235-814d-ea9db683d27a",
+		"sortname": "Laboratory production of cattle embryos",
+		"titleVolumeNumber": "",
+		"importId": "10.1079/9780851996660.0000",
+		"publisherName": "CABI",
+		"name": "Laboratory production of cattle embryos",
+		"status": "Current",
+		"titleEdition": {
+			"statement": "2.0"
+		},
+		"tippPackageName": "CABI:EBS:2025/2026 (TUM)"
+	},
+	{
+		"titlePublishers": [],
+		"titleType": "Book",
+		"titleFirstAuthor": "",
+		"tippPackage": "org.gokb.cred.Package:49893589",
+		"tippTitleName": "Science, Art and Neuroethics : Transdisciplinary Collaborations to Foster Public Engagement",
+		"lastUpdatedDisplay": "2023-12-11T15:46:08Z",
+		"titleFirstEditor": "Bessert-Nettelbeck",
+		"hostPlatformUrl": "https://elibrary.utb.de",
+		"editionStatement": "1. Edition",
+		"accessStartDate": "2029-12-20",
+		"dateFirstOnline": "2029-12-20",
+		"shortcode": "Science,_Art_and_Neuroethics_:_Transdisciplinary_Collaborations_to_Foster_Public_Engagement",
+		"uuid": "cb6e7fbe-6fc2-417f-88e0-c638d2f87d6e",
+		"updater": "tipp",
+		"curatoryGroups": [
+			"THWS"
+		],
+		"dateCreated": "2023-06-15T09:06:10Z",
+		"hostPlatformName": "utb eLibrary",
+		"hostPlatform": "org.gokb.cred.Platform:30320675",
+		"titleIdentifiers": [
+			{
+				"baseUrl": "https://doi.org/",
+				"namespace": "doi",
+				"type": "",
+				"value": "10.5555/9783839441763",
+				"namespaceName": "DOI"
+			},
+			{
+				"baseUrl": "",
+				"namespace": "pisbn",
+				"type": "isxn",
+				"value": "9783837641769",
+				"namespaceName": "Print-ISBN"
+			},
+			{
+				"baseUrl": "",
+				"namespace": "isbn",
+				"type": "isxn",
+				"value": "9783839441763",
+				"namespaceName": "ISBN"
+			},
+			{
+				"baseUrl": "",
+				"namespace": "utb",
+				"type": "ttl_prv",
+				"value": "10.5555/9783839441763",
+				"namespaceName": "UTB"
+			}
+		],
+		"id": 50023757,
+		"prices": [],
+		"titleHistory": [],
+		"titleImprint": "",
+		"firstEditor": "Bessert-Nettelbeck",
+		"componentType": "TitleInstancePackagePlatform",
+		"hostPlatformUuid": "d45c4813-8e80-4cee-80ee-09fa6250fe4c",
+		"tippTitle": "org.gokb.cred.BookInstance:50349573",
+		"dateFirstInPrint": "2029-12-20",
+		"titleDateFirstInPrint": "2029-12-20",
+		"identifiers": [
+			{
+				"baseUrl": "",
+				"namespace": "isbn",
+				"type": "isxn",
+				"value": "9783839441763",
+				"namespaceName": "ISBN"
+			},
+			{
+				"baseUrl": "",
+				"namespace": "pisbn",
+				"type": "isxn",
+				"value": "9783837641769",
+				"namespaceName": "Print-ISBN"
+			},
+			{
+				"baseUrl": "",
+				"namespace": "utb",
+				"type": "ttl_prv",
+				"value": "10.5555/9783839441763",
+				"namespaceName": "UTB"
+			}
+		],
+		"subjects": [],
+		"titleDateFirstOnline": "2029-12-20",
+		"publicationType": "Monograph",
+		"altname": [],
+		"tippPackageUuid": "1d06b6b4-a73b-478f-84ef-6ef5c905ef97",
+		"tippTitleMedium": "Book",
+		"titleSubjects": [],
+		"url": "https://elibrary.utb.de/doi/book/10.5555/9783839441763",
+		"tippTitleUuid": "1dd41b3f-87b8-4da9-9fdc-908d405e4db2",
+		"sortname": "Science, Art and Neuroethics : Transdisciplinary Collaborations to Foster Public Engagement",
+		"titleVolumeNumber": "",
+		"importId": "10.5555/9783839441763",
+		"publisherName": "transcript Verlag",
+		"name": "Science, Art and Neuroethics : Transdisciplinary Collaborations to Foster Public Engagement",
+		"parentPublicationTitleId": "uc417",
+		"status": "Expected",
+		"titleEdition": {
+			"statement": "1. Edition"
+		},
+		"tippPackageName": "utb: scholars-e-library: Lizenzierter Bestand (THWS)"
 	}
-	]
+]

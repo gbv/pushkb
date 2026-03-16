@@ -1,4 +1,4 @@
-package com.k_int.pushKb.transform.api;
+package com.k_int.pushKb.transform;
 
 import com.k_int.pushKb.transform.model.ProteusTransform;
 import com.k_int.pushKb.transform.services.ProteusTransformImplementationService;
